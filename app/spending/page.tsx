@@ -53,12 +53,12 @@ export default async function SpendingPage({
     : null;
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-14">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="eyebrow mb-2">Where it went</div>
+          <div className="eyebrow mb-3">Where it went</div>
           <div className="flex items-center gap-3">
-            <h1 className="display text-[34px] font-semibold leading-none">
+            <h1 className="display text-[40px] leading-none">
               {monthLabel(selected)}
             </h1>
             {m.isPartial && <Chip tone="notice">In progress</Chip>}
@@ -84,7 +84,7 @@ export default async function SpendingPage({
                 href={`/spending?month=${selected}&category=${
                   openCategory === r.category ? '' : encodeURIComponent(r.category)
                 }`}
-                className="block px-4 py-3.5 transition-colors hover:bg-surface-sunk"
+                className="block px-4 py-3.5 transition-colors hover:bg-sunk"
               >
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <div className="min-w-0 flex-1">
@@ -100,7 +100,7 @@ export default async function SpendingPage({
                       <span className="text-[14px] num">{inr(r.amount)}</span>
                     </div>
                     <div className="mt-2 flex items-center gap-3">
-                      <Bar fraction={r.amount / max} tone={r.rising ? 'accent' : 'muted'} />
+                      <Bar fraction={r.amount / max} tone={r.rising ? 'critical' : 'muted'} />
                       <span className="w-14 shrink-0 text-right text-[12px] num text-ink-2">
                         {percent(r.amount / total, 0)}
                       </span>
@@ -115,7 +115,7 @@ export default async function SpendingPage({
               </a>
 
               {openCategory === r.category && drill && (
-                <div className="border-t border-line bg-surface-sunk px-4 py-3">
+                <div className="border-t border-line bg-sunk px-4 py-3">
                   <div className="mb-2 text-[11.5px] font-medium uppercase tracking-wide text-ink-3">
                     By merchant — canonical names, so Uber&rsquo;s four spellings are one line
                   </div>

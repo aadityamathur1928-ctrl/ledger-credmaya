@@ -23,10 +23,22 @@ import { openaiProvider } from './providers/openai';
  * frontier one. Overridable by env var for the interview/demo.
  */
 const DEFAULT_MODEL: Record<string, string> = {
-  gemini: 'gemini-2.0-flash',
+  gemini: 'gemini-3.6-flash',
   anthropic: 'claude-opus-5',
   openai: 'gpt-4o-mini',
 };
+
+/**
+ * Token budgets.
+ *
+ * Current Gemini flash models spend thinking tokens before emitting any text — a
+ * one-word reply cost 81 of them in testing. The budget has to cover that, or the
+ * response is truncated to empty and every request fails validation. These are
+ * ceilings, not targets: the plan is a short JSON object and the narration is two
+ * sentences, so a normal call uses a fraction of this.
+ */
+const PLAN_MAX_TOKENS = 4000;
+const NARRATE_MAX_TOKENS = 2000;
 
 export { LlmUnavailableError, isLlmConfigured };
 
@@ -100,7 +112,7 @@ export async function requestPlan(system: string, user: string): Promise<PlanAtt
         attempt === 1
           ? user
           : `${user}\n\nYour previous response failed validation with: ${lastError}\nReturn only a valid JSON object.`,
-      maxTokens: 600,
+      maxTokens: PLAN_MAX_TOKENS,
       temperature: 0,
     });
 
@@ -117,5 +129,5 @@ export async function requestPlan(system: string, user: string): Promise<PlanAtt
  * A failure here is non-fatal: the caller renders the figures without the sentence.
  */
 export async function narrate(system: string, user: string): Promise<string> {
-  return buildProvider().complete({ system, user, maxTokens: 300, temperature: 0 });
+  return buildProvider().complete({ system, user, maxTokens: NARRATE_MAX_TOKENS, temperature: 0 });
 }

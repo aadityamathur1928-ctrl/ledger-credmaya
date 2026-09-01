@@ -17,10 +17,10 @@ export default function CommitmentsPage() {
   const annualTotal = costs.reduce((s, x) => s + x.annualisedCost, 0);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-14">
       <div>
-        <div className="eyebrow mb-2">Recurring money</div>
-        <h1 className="display text-[34px] font-semibold leading-none">Commitments</h1>
+        <div className="eyebrow mb-3">Recurring money</div>
+        <h1 className="display text-[40px] leading-none">Commitments</h1>
         <p className="mt-3 max-w-[70ch] text-[14px] leading-relaxed text-ink-2">
           Detected by rule, not by category label: a stream counts as recurring when it repeats at
           least three times on a stable cadence.
@@ -31,7 +31,7 @@ export default function CommitmentsPage() {
         <SectionHeading title="Fixed every month" />
         <Card className="p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
-            <span className="text-[30px] font-semibold leading-none tracking-tight num">
+            <span className="num text-[40px] font-semibold leading-none">
               {inr(fixedTotal)}
             </span>
             <span className="text-[13.5px] text-ink-2">

@@ -8,7 +8,7 @@ import { openaiProvider } from './providers/openai';
  * runtime client's retry-and-validate machinery.
  */
 const SCRIPT_MODEL: Record<string, string> = {
-  gemini: 'gemini-2.0-flash',
+  gemini: 'gemini-3.6-flash',
   anthropic: 'claude-haiku-4-5',
   openai: 'gpt-4o-mini',
 };

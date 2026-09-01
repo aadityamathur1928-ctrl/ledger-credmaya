@@ -133,7 +133,7 @@ export function AskBar() {
                   <span
                     className={cn(
                       'text-[13px] font-medium num',
-                      res.result.comparison.delta > 0 ? 'text-critical' : 'text-positive',
+                      res.result.comparison.delta > 0 ? 'text-critical' : 'text-accent',
                     )}
                   >
                     {res.result.comparison.delta > 0 ? '↑' : '↓'}{' '}

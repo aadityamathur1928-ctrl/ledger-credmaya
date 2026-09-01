@@ -103,7 +103,7 @@ export function CsvUpload() {
               <p className="mt-4 border-t border-line pt-3 text-[13.5px]">
                 <span className="text-ink-3">Top observation · </span>
                 <span className="font-medium">{state.summary.topInsight.headline}</span>{' '}
-                <span className="num text-accent-ink">{state.summary.topInsight.figure}</span>
+                <span className="num text-accent">{state.summary.topInsight.figure}</span>
               </p>
             )}
           </div>

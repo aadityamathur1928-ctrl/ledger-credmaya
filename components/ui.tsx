@@ -6,18 +6,18 @@ export function Card({
   children,
   className,
   as: Tag = 'section',
-  lift,
+  glow,
 }: {
   children: React.ReactNode;
   className?: string;
   as?: 'section' | 'div' | 'article';
-  lift?: boolean;
+  glow?: boolean;
 }) {
   return (
     <Tag
       className={cn(
-        'rounded-2xl border border-line bg-surface',
-        lift ? 'shadow-lift' : 'shadow-card',
+        'card-edge overflow-hidden rounded-2xl border border-line bg-surface',
+        glow && 'shadow-[0_0_0_1px_rgba(74,222,155,0.10),0_16px_48px_-24px_rgba(74,222,155,0.20)]',
         className,
       )}
     >
@@ -38,11 +38,11 @@ export function SectionHeading({
   right?: React.ReactNode;
 }) {
   return (
-    <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-      <div className="max-w-[64ch]">
-        {eyebrow && <div className="eyebrow mb-1.5">{eyebrow}</div>}
-        <h2 className="display text-[20px] font-semibold leading-tight">{title}</h2>
-        {sub && <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-2">{sub}</p>}
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <div className="max-w-[62ch]">
+        {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
+        <h2 className="display text-[27px] leading-none">{title}</h2>
+        {sub && <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink-2">{sub}</p>}
       </div>
       {right && <div className="shrink-0">{right}</div>}
     </div>
@@ -50,10 +50,10 @@ export function SectionHeading({
 }
 
 const CHIP_TONE = {
-  neutral: 'bg-surface-sunk text-ink-2 ring-line',
-  accent: 'bg-accent-wash text-accent-ink-ink ring-transparent',
+  neutral: 'bg-raised text-ink-2 ring-line-2',
+  accent: 'bg-accent-wash text-accent ring-transparent',
   critical: 'bg-critical-wash text-critical ring-transparent',
-  positive: 'bg-positive-wash text-positive ring-transparent',
+  positive: 'bg-accent-wash text-accent ring-transparent',
   notice: 'bg-notice-wash text-notice ring-transparent',
 } as const;
 
@@ -67,7 +67,7 @@ export function Chip({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-medium ring-1 ring-inset',
+        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium ring-1 ring-inset',
         CHIP_TONE[tone],
       )}
     >
@@ -97,8 +97,8 @@ export function Delta({
   return (
     <span
       className={cn(
-        'num inline-flex items-center gap-0.5 text-[12.5px] font-medium',
-        good ? 'text-positive' : 'text-critical',
+        'num inline-flex items-center gap-1 text-[12.5px] font-semibold',
+        good ? 'text-accent' : 'text-critical',
         className,
       )}
     >
@@ -109,21 +109,16 @@ export function Delta({
   );
 }
 
-/**
- * One figure in the glance band. `size` sets the hierarchy — the band has exactly one
- * lead figure, so the eye lands somewhere instead of scanning four equal numbers.
- */
+/** A supporting figure in the stat strip. */
 export function Figure({
   label,
   value,
   hint,
-  size = 'md',
   tone,
 }: {
   label: string;
   value: string;
   hint?: React.ReactNode;
-  size?: 'lg' | 'md';
   tone?: 'default' | 'critical';
 }) {
   return (
@@ -131,71 +126,31 @@ export function Figure({
       <div className="eyebrow">{label}</div>
       <div
         className={cn(
-          'num mt-2 font-semibold leading-none',
-          size === 'lg' ? 'text-[32px]' : 'text-[22px]',
+          'num mt-2.5 text-[25px] font-semibold leading-none',
           tone === 'critical' && 'text-critical',
         )}
       >
         {value}
       </div>
-      <div className="mt-2 min-h-[2.4em] text-[12.5px] leading-snug text-ink-3">{hint}</div>
+      <div className="mt-2 min-h-[2.2em] text-[12.5px] leading-snug text-ink-3">{hint}</div>
     </div>
   );
 }
 
-/** Savings-rate ring. Pure SVG — no chart library for one number. */
-export function Ring({ value, label }: { value: number | null; label: string }) {
-  const size = 96;
-  const stroke = 9;
-  const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;
-  const pct = value === null ? 0 : Math.max(0, Math.min(1, value));
-  const negative = value !== null && value < 0;
-
-  return (
-    <div className="flex items-center gap-4">
-      <div className="relative shrink-0" style={{ width: size, height: size }}>
-        <svg width={size} height={size} className="-rotate-90" aria-hidden>
-          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--line)" strokeWidth={stroke} />
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={r}
-            fill="none"
-            stroke={negative ? 'var(--critical)' : 'var(--accent)'}
-            strokeWidth={stroke}
-            strokeLinecap="round"
-            strokeDasharray={`${pct * c} ${c}`}
-          />
-        </svg>
-        <div className="absolute inset-0 grid place-items-center">
-          <span
-            className={cn(
-              'num text-[19px] font-semibold leading-none',
-              negative && 'text-critical',
-            )}
-          >
-            {value === null ? '—' : `${(value * 100).toFixed(1)}%`}
-          </span>
-        </div>
-      </div>
-      <div className="text-[13px] leading-snug text-ink-2">{label}</div>
-    </div>
-  );
-}
-
-/** A thin proportion bar, used in the category list. */
+/** A horizontal proportion bar. */
 export function Bar({
   fraction,
   tone = 'accent',
 }: {
   fraction: number;
-  tone?: 'accent' | 'muted';
+  tone?: 'accent' | 'muted' | 'critical';
 }) {
+  const colour =
+    tone === 'accent' ? 'bg-accent' : tone === 'critical' ? 'bg-critical' : 'bg-line-2';
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-sunk">
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-sunk">
       <div
-        className={cn('h-full rounded-full', tone === 'accent' ? 'bg-accent' : 'bg-line-2')}
+        className={cn('h-full rounded-full', colour)}
         style={{ width: `${Math.max(1.5, Math.min(100, fraction * 100))}%` }}
       />
     </div>

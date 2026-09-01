@@ -32,7 +32,7 @@ export function YearChart({ data }: { data: YearPoint[] }) {
     <div className="h-[260px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 16, right: 8, bottom: 4, left: 4 }}>
-          <CartesianGrid stroke="var(--line)" vertical={false} />
+          <CartesianGrid stroke="var(--line)" vertical={false} strokeDasharray="2 4" />
           <XAxis
             dataKey="month"
             tickFormatter={monthShort}
@@ -50,14 +50,15 @@ export function YearChart({ data }: { data: YearPoint[] }) {
           />
           <ReferenceLine y={0} stroke="var(--line-2)" />
           <Tooltip
-            cursor={{ fill: 'var(--surface-sunk)' }}
+            cursor={{ fill: 'var(--raised)' }}
             contentStyle={{
               borderRadius: 10,
-              border: '1px solid var(--line)',
-              background: 'var(--surface)',
+              border: '1px solid var(--line-2)',
+              background: 'var(--raised)',
               fontFamily: 'var(--font-sans)',
               fontSize: 12.5,
-              boxShadow: '0 4px 16px rgb(0 0 0 / 0.06)',
+              color: 'var(--ink)',
+              boxShadow: '0 8px 32px rgb(0 0 0 / 0.5)',
             }}
             labelFormatter={(m) => (typeof m === 'string' ? monthLabel(m) : m)}
             formatter={(v, name) => [inr(Number(v)), String(name)]}
@@ -74,7 +75,7 @@ export function YearChart({ data }: { data: YearPoint[] }) {
             dataKey="surplus"
             name="Surplus"
             stroke="var(--ink-2)"
-            strokeWidth={2}
+            strokeWidth={1.75}
             dot={{ r: 2.5, fill: 'var(--ink-2)', strokeWidth: 0 }}
             activeDot={{ r: 4 }}
           />
@@ -94,10 +95,11 @@ export function Sparkline({ data, tone }: { data: { month: string; value: number
             cursor={false}
             contentStyle={{
               borderRadius: 8,
-              border: '1px solid var(--line)',
-              background: 'var(--surface)',
+              border: '1px solid var(--line-2)',
+              background: 'var(--raised)',
               fontFamily: 'var(--font-sans)',
               fontSize: 12,
+              color: 'var(--ink)',
               padding: '4px 8px',
             }}
             labelFormatter={(m) => (typeof m === 'string' ? monthLabel(m) : m)}
