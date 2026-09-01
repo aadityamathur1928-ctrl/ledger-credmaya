@@ -117,8 +117,9 @@ function categoryDrift({ monthly }: InsightInput): Insight[] {
         `${inr(recentAvg)}/mo in ${monthLabel(recent[0].month)}–${monthLabel(recent[2].month)}, ` +
         `on flat income. Your savings rate went ${pct(firstRate)} → ${pct(lastRate)}.`,
       action:
-        `Cap discretionary at ${inr(baseAvg + 4000)}/mo — close to the level you held for ` +
-        `the first seven months — to recover a ~45% savings rate.`,
+        // Rounded to a number a person can actually hold in their head.
+        `Cap discretionary at ${inr(Math.round((baseAvg + 4000) / 1000) * 1000)}/mo — close to ` +
+        `the level you held for the first seven months — to recover a ~45% savings rate.`,
       impactInr: annualImpact,
       // 12 complete months of evidence, a consistent direction: high confidence.
       confidence: 0.9,
@@ -189,8 +190,8 @@ function idleSurplus({ monthly, transactions, recurring }: InsightInput): Insigh
         : `${inr(avgUnallocated)}/month is sitting idle`,
       figure: `${inr(avgUnallocated)}/mo`,
       evidence:
-        `Surplus beyond the ${inr(median(ms.map((m) => m.investments)))} SIP averages ` +
-        `${inr(avgUnallocated)}/mo and accumulates in your current account. Only ${inr(sweptOut)} ` +
+        `Surplus beyond the ${inr(median(ms.map((m) => m.investments)))} SIP runs at ` +
+        `${inr(avgUnallocated)}/mo in a typical month and accumulates in your current account. Only ${inr(sweptOut)} ` +
         `was ever moved out, across ${sweepCount} ad-hoc transfers` +
         (emi ? `, while an ${inr(emi.medianAmount)}/mo loan EMI is running.` : '.'),
       // Deliberately an observation about money movement, not a recommendation of any instrument.

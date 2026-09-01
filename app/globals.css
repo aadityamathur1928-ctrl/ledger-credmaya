@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
+/**
+ * A calm consumer palette. Warm off-white ground, near-black ink, one accent.
+ * Spending "up" is bad, so up/down colours are semantic — and never the only signal
+ * (every delta also carries an arrow and a sign).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ground: #faf9f7;
+  --surface: #ffffff;
+  --ink: #16150f;
+  --ink-muted: #6b6659;
+  --ink-faint: #97918a;
+  --line: #e8e4dd;
+  --line-strong: #d6d0c6;
+
+  --accent: #2f5d50;      /* deep green — the brand mark */
+  --accent-soft: #eaf1ee;
+
+  --up: #a33a2c;          /* spending rose: bad */
+  --up-soft: #fbeeec;
+  --down: #2f6b4f;        /* spending fell: good */
+  --down-soft: #ecf4ef;
+  --warn: #8a6420;
+  --warn-soft: #fbf3e4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-up: var(--up);
+  --color-up-soft: var(--up-soft);
+  --color-down: var(--down);
+  --color-down-soft: var(--down-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--line);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04";
+}
+
+/** Figures line up in columns. Non-negotiable for a financial table. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
