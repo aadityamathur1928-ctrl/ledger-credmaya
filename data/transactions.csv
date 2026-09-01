@@ -1,0 +1,339 @@
+transaction_id,date,account,transaction_type,merchant,description,amount_inr,direction,category_hint
+TXN100001,2025-09-01,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100109,2025-09-01,ICICI Credit Card,Card,Blinkit Store,Groceries,1667,DEBIT,Groceries
+TXN100002,2025-09-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100003,2025-09-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100110,2025-09-06,ICICI Credit Card,Card,SWIGGY,Food / dining,394,DEBIT,Dining
+TXN100004,2025-09-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100111,2025-09-08,HDFC Savings,UPI,DMART,Groceries,2343,DEBIT,Groceries
+TXN100005,2025-09-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,2354,DEBIT,Utilities
+TXN100269,2025-09-11,ICICI Credit Card,Card,NYKAA,Discretionary purchase,2533,DEBIT,Shopping/Entertainment
+TXN100006,2025-09-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100112,2025-09-13,ICICI Credit Card,Card,SWIGGY*ORDER,Food / dining,1688,DEBIT,Dining
+TXN100007,2025-09-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100268,2025-09-14,ICICI Credit Card,Card,AMAZON,Discretionary purchase,2562,DEBIT,Shopping/Entertainment
+TXN100113,2025-09-15,ICICI Credit Card,UPI,MODERN BAZAAR,Groceries,1618,DEBIT,Groceries
+TXN100008,2025-09-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100114,2025-09-16,ICICI Credit Card,Card,SWIGGY*ORDER,Food / dining,1320,DEBIT,Dining
+TXN100267,2025-09-17,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,3841,DEBIT,Shopping/Entertainment
+TXN100115,2025-09-19,ICICI Credit Card,Card,UBER*IND,Local transport,627,DEBIT,Transport
+TXN100009,2025-09-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,22113,DEBIT,Transfer
+TXN100116,2025-09-22,ICICI Credit Card,UPI,Blinkit Store,Groceries,1446,DEBIT,Groceries
+TXN100117,2025-09-22,ICICI Credit Card,Card,Bundl Technologies,Food / dining,909,DEBIT,Dining
+TXN100118,2025-09-22,ICICI Credit Card,UPI,UBER,Local transport,330,DEBIT,Transport
+TXN100266,2025-09-26,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,1948,DEBIT,Shopping/Entertainment
+TXN100119,2025-09-29,HDFC Savings,Card,Blinkit Store,Groceries,673,DEBIT,Groceries
+TXN100121,2025-09-29,HDFC Savings,Card,UBER,Local transport,765,DEBIT,Transport
+TXN100120,2025-09-30,ICICI Credit Card,Card,ZOMATO,Food / dining,1001,DEBIT,Dining
+TXN100010,2025-10-01,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100011,2025-10-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100012,2025-10-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100122,2025-10-06,HDFC Savings,Card,GROFERS INDIA,Groceries,803,DEBIT,Groceries
+TXN100013,2025-10-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100123,2025-10-08,ICICI Credit Card,Card,Bundl Technologies,Food / dining,763,DEBIT,Dining
+TXN100272,2025-10-08,ICICI Credit Card,Card,AJIO,Discretionary purchase,2511,DEBIT,Shopping/Entertainment
+TXN100124,2025-10-09,HDFC Savings,Card,UBER,Local transport,382,DEBIT,Transport
+TXN100334,2025-10-09,HDFC Savings,Card,UBER,Local transport,382,DEBIT,Transport
+TXN100014,2025-10-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,2209,DEBIT,Utilities
+TXN100015,2025-10-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100125,2025-10-13,ICICI Credit Card,Card,Blinkit Store,Groceries,1883,DEBIT,Groceries
+TXN100016,2025-10-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100017,2025-10-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100127,2025-10-16,HDFC Savings,UPI,UBER*IND,Local transport,451,DEBIT,Transport
+TXN100126,2025-10-17,ICICI Credit Card,Card,Swiggy India,Food / dining,1715,DEBIT,Dining
+TXN100270,2025-10-17,ICICI Credit Card,Card,MYNTRA,Discretionary purchase,2574,DEBIT,Shopping/Entertainment
+TXN100271,2025-10-18,ICICI Credit Card,Card,AMAZON,Discretionary purchase,4377,DEBIT,Shopping/Entertainment
+TXN100329,2025-10-19,HDFC Savings,ATM,HDFC ATM,Cash withdrawal,3000,DEBIT,Cash
+TXN100128,2025-10-20,HDFC Savings,Card,Blinkit Store,Groceries,953,DEBIT,Groceries
+TXN100129,2025-10-21,HDFC Savings,Card,Uber India,Local transport,593,DEBIT,Transport
+TXN100018,2025-10-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,20776,DEBIT,Transfer
+TXN100130,2025-10-27,ICICI Credit Card,UPI,DMART,Groceries,1571,DEBIT,Groceries
+TXN100131,2025-10-27,ICICI Credit Card,UPI,BLINKIT,Groceries,1658,DEBIT,Groceries
+TXN100132,2025-10-27,ICICI Credit Card,UPI,UBER*IND,Local transport,633,DEBIT,Transport
+TXN100019,2025-11-01,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100020,2025-11-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100133,2025-11-03,HDFC Savings,Card,DMART,Groceries,2221,DEBIT,Groceries
+TXN100134,2025-11-03,ICICI Credit Card,UPI,Blinkit Store,Groceries,1944,DEBIT,Groceries
+TXN100021,2025-11-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100135,2025-11-07,ICICI Credit Card,Card,SWIGGY,Food / dining,1024,DEBIT,Dining
+TXN100136,2025-11-07,ICICI Credit Card,Card,Uber India,Local transport,828,DEBIT,Transport
+TXN100022,2025-11-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100023,2025-11-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,3598,DEBIT,Utilities
+TXN100137,2025-11-10,HDFC Savings,Card,Blinkit Store,Groceries,2217,DEBIT,Groceries
+TXN100138,2025-11-11,ICICI Credit Card,Card,SWIGGY*ORDER,Food / dining,1712,DEBIT,Dining
+TXN100024,2025-11-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100139,2025-11-13,ICICI Credit Card,UPI,UBER BV,Local transport,540,DEBIT,Transport
+TXN100025,2025-11-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100026,2025-11-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100273,2025-11-16,ICICI Credit Card,Card,NYKAA,Discretionary purchase,3780,DEBIT,Shopping/Entertainment
+TXN100274,2025-11-16,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,2414,DEBIT,Shopping/Entertainment
+TXN100140,2025-11-17,HDFC Savings,Card,BLINKIT,Groceries,1961,DEBIT,Groceries
+TXN100141,2025-11-17,ICICI Credit Card,Card,CAFE COFFEE DAY,Food / dining,419,DEBIT,Dining
+TXN100275,2025-11-18,ICICI Credit Card,Card,AJIO,Discretionary purchase,2522,DEBIT,Shopping/Entertainment
+TXN100142,2025-11-20,ICICI Credit Card,Card,Uber India,Local transport,379,DEBIT,Transport
+TXN100276,2025-11-20,ICICI Credit Card,Card,AMAZON,Discretionary purchase,1544,DEBIT,Shopping/Entertainment
+TXN100027,2025-11-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,19654,DEBIT,Transfer
+TXN100143,2025-11-24,ICICI Credit Card,UPI,GROFERS INDIA,Groceries,1576,DEBIT,Groceries
+TXN100144,2025-11-24,ICICI Credit Card,Card,CAFE COFFEE DAY,Food / dining,1095,DEBIT,Dining
+TXN100145,2025-11-25,HDFC Savings,UPI,UBER BV,Local transport,286,DEBIT,Transport
+TXN100028,2025-12-01,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100146,2025-12-01,ICICI Credit Card,UPI,Blinkit Store,Groceries,2416,DEBIT,Groceries
+TXN100029,2025-12-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100148,2025-12-03,ICICI Credit Card,UPI,UBER BV,Local transport,772,DEBIT,Transport
+TXN100030,2025-12-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100147,2025-12-06,ICICI Credit Card,Card,SWIGGY,Food / dining,1018,DEBIT,Dining
+TXN100335,2025-12-06,ICICI Credit Card,Card,SWIGGY,Food / dining,1018,DEBIT,Dining
+TXN100031,2025-12-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100149,2025-12-08,ICICI Credit Card,Card,BLINKIT,Groceries,2315,DEBIT,Groceries
+TXN100151,2025-12-08,HDFC Savings,UPI,Uber India,Local transport,774,DEBIT,Transport
+TXN100032,2025-12-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,2932,DEBIT,Utilities
+TXN100150,2025-12-11,ICICI Credit Card,Card,STARBUCKS,Food / dining,512,DEBIT,Dining
+TXN100277,2025-12-11,ICICI Credit Card,Card,NYKAA,Discretionary purchase,4804,DEBIT,Shopping/Entertainment
+TXN100033,2025-12-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100034,2025-12-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100152,2025-12-15,HDFC Savings,UPI,MODERN BAZAAR,Groceries,2061,DEBIT,Groceries
+TXN100035,2025-12-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100153,2025-12-18,ICICI Credit Card,Card,ZOMATO,Food / dining,385,DEBIT,Dining
+TXN100279,2025-12-19,ICICI Credit Card,Card,ZARA,Discretionary purchase,4107,DEBIT,Shopping/Entertainment
+TXN100154,2025-12-20,ICICI Credit Card,UPI,Uber India,Local transport,480,DEBIT,Transport
+TXN100278,2025-12-21,ICICI Credit Card,Card,MYNTRA,Discretionary purchase,1383,DEBIT,Shopping/Entertainment
+TXN100036,2025-12-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,21988,DEBIT,Transfer
+TXN100155,2025-12-22,HDFC Savings,UPI,GROFERS INDIA,Groceries,1469,DEBIT,Groceries
+TXN100156,2025-12-26,ICICI Credit Card,Card,Swiggy India,Food / dining,963,DEBIT,Dining
+TXN100157,2025-12-26,HDFC Savings,UPI,Uber India,Local transport,335,DEBIT,Transport
+TXN100280,2025-12-26,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,47,DEBIT,Shopping/Entertainment
+TXN100158,2025-12-29,ICICI Credit Card,UPI,DMART,Groceries,1187,DEBIT,Groceries
+TXN100159,2025-12-30,ICICI Credit Card,UPI,UBER,Local transport,376,DEBIT,Transport
+TXN100037,2026-01-01,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100038,2026-01-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100160,2026-01-05,ICICI Credit Card,UPI,GROFERS INDIA,Groceries,665,DEBIT,Groceries
+TXN100039,2026-01-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100040,2026-01-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100161,2026-01-08,ICICI Credit Card,Card,CAFE COFFEE DAY,Food / dining,1232,DEBIT,Dining
+TXN100162,2026-01-08,ICICI Credit Card,UPI,UBER,Local transport,267,DEBIT,Transport
+TXN100041,2026-01-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,2995,DEBIT,Utilities
+TXN100042,2026-01-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100163,2026-01-12,HDFC Savings,UPI,DMART,Groceries,2355,DEBIT,Groceries
+TXN100164,2026-01-12,HDFC Savings,UPI,Blinkit Store,Groceries,1869,DEBIT,Groceries
+TXN100043,2026-01-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100165,2026-01-14,ICICI Credit Card,Card,SWIGGY,Food / dining,1376,DEBIT,Dining
+TXN100044,2026-01-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100166,2026-01-16,ICICI Credit Card,Card,Uber India,Local transport,194,DEBIT,Transport
+TXN100281,2026-01-18,ICICI Credit Card,Card,AMAZON,Discretionary purchase,1261,DEBIT,Shopping/Entertainment
+TXN100167,2026-01-19,ICICI Credit Card,Card,MODERN BAZAAR,Groceries,826,DEBIT,Groceries
+TXN100168,2026-01-19,ICICI Credit Card,Card,Swiggy India,Food / dining,946,DEBIT,Dining
+TXN100169,2026-01-21,ICICI Credit Card,UPI,Uber India,Local transport,681,DEBIT,Transport
+TXN100284,2026-01-21,ICICI Credit Card,Card,MYNTRA,Discretionary purchase,302,DEBIT,Shopping/Entertainment
+TXN100045,2026-01-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,22875,DEBIT,Transfer
+TXN100283,2026-01-22,ICICI Credit Card,Card,AJIO,Discretionary purchase,3022,DEBIT,Shopping/Entertainment
+TXN100282,2026-01-25,ICICI Credit Card,Card,ZARA,Discretionary purchase,5137,DEBIT,Shopping/Entertainment
+TXN100330,2026-01-25,HDFC Savings,ATM,HDFC ATM,Cash withdrawal,3000,DEBIT,Cash
+TXN100170,2026-01-26,ICICI Credit Card,UPI,MODERN BAZAAR,Groceries,1405,DEBIT,Groceries
+TXN100171,2026-01-27,ICICI Credit Card,Card,Swiggy India,Food / dining,763,DEBIT,Dining
+TXN100172,2026-01-29,ICICI Credit Card,UPI,UBER*IND,Local transport,262,DEBIT,Transport
+TXN100173,2026-02-02,HDFC Savings,Card,MODERN BAZAAR,Groceries,2198,DEBIT,Groceries
+TXN100047,2026-02-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100046,2026-02-04,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100285,2026-02-05,ICICI Credit Card,Card,MYNTRA,Discretionary purchase,1368,DEBIT,Shopping/Entertainment
+TXN100048,2026-02-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100174,2026-02-06,ICICI Credit Card,Card,STARBUCKS,Food / dining,678,DEBIT,Dining
+TXN100175,2026-02-07,HDFC Savings,Card,Uber India,Local transport,543,DEBIT,Transport
+TXN100287,2026-02-07,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,3195,DEBIT,Shopping/Entertainment
+TXN100049,2026-02-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100176,2026-02-09,HDFC Savings,UPI,BLINKIT,Groceries,1026,DEBIT,Groceries
+TXN100050,2026-02-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,2682,DEBIT,Utilities
+TXN100051,2026-02-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100288,2026-02-12,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,3417,DEBIT,Shopping/Entertainment
+TXN100177,2026-02-13,ICICI Credit Card,UPI,UBER*IND,Local transport,755,DEBIT,Transport
+TXN100052,2026-02-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100053,2026-02-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100178,2026-02-16,HDFC Savings,Card,Blinkit Store,Groceries,880,DEBIT,Groceries
+TXN100179,2026-02-16,HDFC Savings,Card,GROFERS INDIA,Groceries,2083,DEBIT,Groceries
+TXN100286,2026-02-17,ICICI Credit Card,Card,NYKAA,Discretionary purchase,3197,DEBIT,Shopping/Entertainment
+TXN100180,2026-02-18,ICICI Credit Card,Card,STARBUCKS,Food / dining,566,DEBIT,Dining
+TXN100181,2026-02-18,ICICI Credit Card,Card,UBER*IND,Local transport,567,DEBIT,Transport
+TXN100322,2026-02-18,HDFC Savings,Bank Transfer,SELF TRANSFER,Transfer to secondary account,25000,DEBIT,Transfer
+TXN100323,2026-02-18,Secondary Savings,Bank Transfer,SELF TRANSFER,Transfer from HDFC account,25000,CREDIT,Transfer
+TXN100289,2026-02-21,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,1448,DEBIT,Shopping/Entertainment
+TXN100054,2026-02-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,22640,DEBIT,Transfer
+TXN100182,2026-02-23,ICICI Credit Card,Card,GROFERS INDIA,Groceries,2034,DEBIT,Groceries
+TXN100183,2026-02-23,HDFC Savings,Card,GROFERS INDIA,Groceries,2057,DEBIT,Groceries
+TXN100184,2026-02-23,ICICI Credit Card,Card,STARBUCKS,Food / dining,1368,DEBIT,Dining
+TXN100185,2026-02-26,ICICI Credit Card,UPI,Uber India,Local transport,370,DEBIT,Transport
+TXN100055,2026-03-01,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100186,2026-03-02,HDFC Savings,Card,Blinkit Store,Groceries,1516,DEBIT,Groceries
+TXN100187,2026-03-02,HDFC Savings,Card,GROFERS INDIA,Groceries,1495,DEBIT,Groceries
+TXN100056,2026-03-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100188,2026-03-03,ICICI Credit Card,Card,ZOMATO,Food / dining,1168,DEBIT,Dining
+TXN100189,2026-03-05,ICICI Credit Card,UPI,UBER*IND,Local transport,643,DEBIT,Transport
+TXN100057,2026-03-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100290,2026-03-07,ICICI Credit Card,Card,NYKAA,Discretionary purchase,2196,DEBIT,Shopping/Entertainment
+TXN100058,2026-03-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100190,2026-03-09,HDFC Savings,Card,BLINKIT,Groceries,2281,DEBIT,Groceries
+TXN100191,2026-03-09,ICICI Credit Card,Card,MODERN BAZAAR,Groceries,1873,DEBIT,Groceries
+TXN100293,2026-03-09,ICICI Credit Card,Card,AJIO,Discretionary purchase,2544,DEBIT,Shopping/Entertainment
+TXN100294,2026-03-09,ICICI Credit Card,Card,NYKAA,Discretionary purchase,2121,DEBIT,Shopping/Entertainment
+TXN100059,2026-03-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,2975,DEBIT,Utilities
+TXN100292,2026-03-10,ICICI Credit Card,Card,MYNTRA,Discretionary purchase,1066,DEBIT,Shopping/Entertainment
+TXN100060,2026-03-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100192,2026-03-13,ICICI Credit Card,Card,Bundl Technologies,Food / dining,1251,DEBIT,Dining
+TXN100061,2026-03-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100193,2026-03-14,ICICI Credit Card,Card,UBER,Local transport,634,DEBIT,Transport
+TXN100337,2026-03-14,ICICI Credit Card,Card,UBER,Local transport,634,DEBIT,Transport
+TXN100291,2026-03-15,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,3807,DEBIT,Shopping/Entertainment
+TXN100062,2026-03-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100194,2026-03-16,ICICI Credit Card,UPI,BLINKIT,Groceries,1256,DEBIT,Groceries
+TXN100195,2026-03-16,ICICI Credit Card,UPI,Blinkit Store,Groceries,2471,DEBIT,Groceries
+TXN100196,2026-03-17,ICICI Credit Card,Card,Bundl Technologies,Food / dining,414,DEBIT,Dining
+TXN100197,2026-03-21,ICICI Credit Card,UPI,UBER,Local transport,263,DEBIT,Transport
+TXN100326,2026-03-21,ICICI Credit Card,Card Refund,AMAZON,Refund for returned order,4299,CREDIT,Refund
+TXN100063,2026-03-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,22320,DEBIT,Transfer
+TXN100198,2026-03-23,ICICI Credit Card,UPI,Blinkit Store,Groceries,1759,DEBIT,Groceries
+TXN100200,2026-03-23,ICICI Credit Card,Card,UBER*IND,Local transport,365,DEBIT,Transport
+TXN100199,2026-03-28,ICICI Credit Card,Card,SWIGGY*ORDER,Food / dining,1102,DEBIT,Dining
+TXN100201,2026-03-30,ICICI Credit Card,Card,MODERN BAZAAR,Groceries,1200,DEBIT,Groceries
+TXN100202,2026-03-31,ICICI Credit Card,Card,STARBUCKS,Food / dining,1278,DEBIT,Dining
+TXN100064,2026-04-01,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100065,2026-04-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100203,2026-04-04,HDFC Savings,Card,UBER BV,Local transport,348,DEBIT,Transport
+TXN100066,2026-04-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100204,2026-04-06,ICICI Credit Card,UPI,DMART,Groceries,1116,DEBIT,Groceries
+TXN100067,2026-04-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100206,2026-04-08,HDFC Savings,UPI,UBER*IND,Local transport,330,DEBIT,Transport
+TXN100328,2026-04-09,ICICI Credit Card,Card,APPLE INDIA,Electronics purchase,84900,DEBIT,Shopping/Entertainment
+TXN100068,2026-04-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,3769,DEBIT,Utilities
+TXN100205,2026-04-10,ICICI Credit Card,Card,Swiggy India,Food / dining,1080,DEBIT,Dining
+TXN100069,2026-04-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100207,2026-04-13,HDFC Savings,UPI,DMART,Groceries,775,DEBIT,Groceries
+TXN100208,2026-04-13,ICICI Credit Card,Card,ZOMATO,Food / dining,1149,DEBIT,Dining
+TXN100296,2026-04-13,ICICI Credit Card,Card,MYNTRA,Discretionary purchase,4001,DEBIT,Shopping/Entertainment
+TXN100070,2026-04-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100071,2026-04-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100209,2026-04-20,ICICI Credit Card,Card,BLINKIT,Groceries,1454,DEBIT,Groceries
+TXN100210,2026-04-20,HDFC Savings,Card,GROFERS INDIA,Groceries,1236,DEBIT,Groceries
+TXN100297,2026-04-20,ICICI Credit Card,Card,MYNTRA,Discretionary purchase,2824,DEBIT,Shopping/Entertainment
+TXN100072,2026-04-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,21447,DEBIT,Transfer
+TXN100211,2026-04-23,ICICI Credit Card,Card,SWIGGY,Food / dining,1033,DEBIT,Dining
+TXN100212,2026-04-23,ICICI Credit Card,Card,Uber India,Local transport,905,DEBIT,Transport
+TXN100295,2026-04-25,ICICI Credit Card,Card,AJIO,Discretionary purchase,5115,DEBIT,Shopping/Entertainment
+TXN100213,2026-04-27,HDFC Savings,UPI,DMART,Groceries,1572,DEBIT,Groceries
+TXN100214,2026-04-29,HDFC Savings,UPI,UBER*IND,Local transport,581,DEBIT,Transport
+TXN100073,2026-05-01,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100074,2026-05-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100215,2026-05-04,HDFC Savings,UPI,Blinkit Store,Groceries,1633,DEBIT,Groceries
+TXN100216,2026-05-05,HDFC Savings,UPI,Uber India,Local transport,225,DEBIT,Transport
+TXN100075,2026-05-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100300,2026-05-06,ICICI Credit Card,Card,NYKAA,Discretionary purchase,5091,DEBIT,Shopping/Entertainment
+TXN100076,2026-05-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100299,2026-05-08,ICICI Credit Card,Card,AMAZON,Discretionary purchase,2366,DEBIT,Shopping/Entertainment
+TXN100077,2026-05-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,3580,DEBIT,Utilities
+TXN100217,2026-05-11,ICICI Credit Card,UPI,GROFERS INDIA,Groceries,1839,DEBIT,Groceries
+TXN100218,2026-05-11,ICICI Credit Card,Card,GROFERS INDIA,Groceries,1636,DEBIT,Groceries
+TXN100078,2026-05-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100219,2026-05-13,ICICI Credit Card,UPI,UBER BV,Local transport,736,DEBIT,Transport
+TXN100079,2026-05-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100080,2026-05-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100331,2026-05-17,HDFC Savings,ATM,HDFC ATM,Cash withdrawal,7000,DEBIT,Cash
+TXN100220,2026-05-18,HDFC Savings,Card,GROFERS INDIA,Groceries,1390,DEBIT,Groceries
+TXN100221,2026-05-18,ICICI Credit Card,UPI,DMART,Groceries,1941,DEBIT,Groceries
+TXN100222,2026-05-19,ICICI Credit Card,Card,CAFE COFFEE DAY,Food / dining,1557,DEBIT,Dining
+TXN100301,2026-05-20,ICICI Credit Card,Card,DECATHLON,Discretionary purchase,703,DEBIT,Shopping/Entertainment
+TXN100081,2026-05-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,25019,DEBIT,Transfer
+TXN100223,2026-05-23,ICICI Credit Card,Card,UBER*IND,Local transport,556,DEBIT,Transport
+TXN100298,2026-05-23,ICICI Credit Card,Card,ZARA,Discretionary purchase,1036,DEBIT,Shopping/Entertainment
+TXN100224,2026-05-25,ICICI Credit Card,Card,MODERN BAZAAR,Groceries,1830,DEBIT,Groceries
+TXN100225,2026-05-28,ICICI Credit Card,Card,Swiggy India,Food / dining,1318,DEBIT,Dining
+TXN100226,2026-05-29,HDFC Savings,Card,UBER BV,Local transport,799,DEBIT,Transport
+TXN100082,2026-06-01,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100227,2026-06-01,ICICI Credit Card,UPI,MODERN BAZAAR,Groceries,1726,DEBIT,Groceries
+TXN100083,2026-06-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100228,2026-06-03,HDFC Savings,UPI,UBER*IND,Local transport,712,DEBIT,Transport
+TXN100084,2026-06-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100303,2026-06-07,ICICI Credit Card,Card,DECATHLON,Discretionary purchase,2770,DEBIT,Shopping/Entertainment
+TXN100085,2026-06-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100229,2026-06-08,HDFC Savings,UPI,DMART,Groceries,1088,DEBIT,Groceries
+TXN100086,2026-06-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,2698,DEBIT,Utilities
+TXN100087,2026-06-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100230,2026-06-12,ICICI Credit Card,Card,SWIGGY*ORDER,Food / dining,1225,DEBIT,Dining
+TXN100231,2026-06-12,ICICI Credit Card,UPI,UBER BV,Local transport,570,DEBIT,Transport
+TXN100088,2026-06-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100232,2026-06-15,HDFC Savings,Card,DMART,Groceries,1343,DEBIT,Groceries
+TXN100089,2026-06-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100304,2026-06-16,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,4973,DEBIT,Shopping/Entertainment
+TXN100233,2026-06-17,ICICI Credit Card,Card,CAFE COFFEE DAY,Food / dining,1074,DEBIT,Dining
+TXN100234,2026-06-19,HDFC Savings,Card,UBER BV,Local transport,427,DEBIT,Transport
+TXN100090,2026-06-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,24819,DEBIT,Transfer
+TXN100235,2026-06-22,ICICI Credit Card,UPI,Blinkit Store,Groceries,855,DEBIT,Groceries
+TXN100305,2026-06-23,ICICI Credit Card,Card,AJIO,Discretionary purchase,3963,DEBIT,Shopping/Entertainment
+TXN100236,2026-06-25,ICICI Credit Card,UPI,Uber India,Local transport,673,DEBIT,Transport
+TXN100302,2026-06-25,ICICI Credit Card,Card,ZARA,Discretionary purchase,4294,DEBIT,Shopping/Entertainment
+TXN100237,2026-06-29,HDFC Savings,Card,Blinkit Store,Groceries,1344,DEBIT,Groceries
+TXN100238,2026-06-30,ICICI Credit Card,Card,Bundl Technologies,Food / dining,764,DEBIT,Dining
+TXN100091,2026-07-01,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100092,2026-07-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100239,2026-07-04,ICICI Credit Card,UPI,Uber India,Local transport,555,DEBIT,Transport
+TXN100093,2026-07-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100240,2026-07-06,ICICI Credit Card,Card,DMART,Groceries,2217,DEBIT,Groceries
+TXN100242,2026-07-06,ICICI Credit Card,Card,UBER BV,Local transport,420,DEBIT,Transport
+TXN100241,2026-07-07,ICICI Credit Card,Card,SWIGGY*ORDER,Food / dining,558,DEBIT,Dining
+TXN100094,2026-07-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100095,2026-07-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,3094,DEBIT,Utilities
+TXN100309,2026-07-10,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,2776,DEBIT,Shopping/Entertainment
+TXN100306,2026-07-11,ICICI Credit Card,Card,ZARA,Discretionary purchase,3913,DEBIT,Shopping/Entertainment
+TXN100324,2026-07-11,HDFC Savings,Bank Transfer,SELF TRANSFER,Transfer to secondary account,40000,DEBIT,Transfer
+TXN100325,2026-07-11,Secondary Savings,Bank Transfer,SELF TRANSFER,Transfer from HDFC account,40000,CREDIT,Transfer
+TXN100096,2026-07-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100243,2026-07-13,HDFC Savings,UPI,DMART,Groceries,1150,DEBIT,Groceries
+TXN100245,2026-07-13,HDFC Savings,UPI,UBER,Local transport,454,DEBIT,Transport
+TXN100333,2026-07-13,HDFC Savings,UPI,UBER,Local transport,454,DEBIT,Transport
+TXN100097,2026-07-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100311,2026-07-15,ICICI Credit Card,Card,DECATHLON,Discretionary purchase,2452,DEBIT,Shopping/Entertainment
+TXN100098,2026-07-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100244,2026-07-16,ICICI Credit Card,Card,SWIGGY*ORDER,Food / dining,892,DEBIT,Dining
+TXN100308,2026-07-16,ICICI Credit Card,Card,MYNTRA,Discretionary purchase,4094,DEBIT,Shopping/Entertainment
+TXN100307,2026-07-17,ICICI Credit Card,Card,ZARA,Discretionary purchase,5155,DEBIT,Shopping/Entertainment
+TXN100246,2026-07-20,ICICI Credit Card,UPI,DMART,Groceries,1424,DEBIT,Groceries
+TXN100310,2026-07-21,ICICI Credit Card,Card,NYKAA,Discretionary purchase,4110,DEBIT,Shopping/Entertainment
+TXN100099,2026-07-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,24621,DEBIT,Transfer
+TXN100247,2026-07-22,ICICI Credit Card,Card,Swiggy India,Food / dining,1699,DEBIT,Dining
+TXN100248,2026-07-22,HDFC Savings,Card,UBER*IND,Local transport,559,DEBIT,Transport
+TXN100249,2026-07-27,HDFC Savings,UPI,MODERN BAZAAR,Groceries,1661,DEBIT,Groceries
+TXN100250,2026-07-31,ICICI Credit Card,Card,SWIGGY*ORDER,Food / dining,398,DEBIT,Dining
+TXN100100,2026-08-01,HDFC Savings,Bank Transfer,ACME TECHNOLOGIES PVT LTD,Monthly salary,150000,CREDIT,Income
+TXN100251,2026-08-01,ICICI Credit Card,UPI,Uber India,Local transport,623,DEBIT,Transport
+TXN100101,2026-08-03,HDFC Savings,UPI,RAHUL MEHRA,House rent,28000,DEBIT,Housing
+TXN100252,2026-08-03,ICICI Credit Card,UPI,Blinkit Store,Groceries,2111,DEBIT,Groceries
+TXN100253,2026-08-03,ICICI Credit Card,UPI,UBER,Local transport,393,DEBIT,Transport
+TXN100336,2026-08-03,ICICI Credit Card,UPI,UBER,Local transport,393,DEBIT,Transport
+TXN100316,2026-08-05,ICICI Credit Card,Card,ZARA,Discretionary purchase,3668,DEBIT,Shopping/Entertainment
+TXN100102,2026-08-06,HDFC Savings,Auto Debit,HDFC BANK LOAN,Personal loan EMI,18000,DEBIT,Debt
+TXN100103,2026-08-08,HDFC Savings,Auto Debit,ZERODHA COIN,Mutual fund SIP,15000,DEBIT,Investment
+TXN100313,2026-08-09,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,4272,DEBIT,Shopping/Entertainment
+TXN100314,2026-08-09,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,2510,DEBIT,Shopping/Entertainment
+TXN100104,2026-08-10,HDFC Savings,UPI,BSES RAJDHANI,Electricity bill,2440,DEBIT,Utilities
+TXN100254,2026-08-10,HDFC Savings,Card,DMART,Groceries,1610,DEBIT,Groceries
+TXN100320,2026-08-10,ICICI Credit Card,Card,PVR INOX,Discretionary purchase,3070,DEBIT,Shopping/Entertainment
+TXN100105,2026-08-12,HDFC Savings,UPI,AIRTEL,Mobile + broadband,1499,DEBIT,Utilities
+TXN100318,2026-08-12,ICICI Credit Card,Card,DECATHLON,Discretionary purchase,3927,DEBIT,Shopping/Entertainment
+TXN100327,2026-08-12,ICICI Credit Card,Card Refund,MYNTRA,Refund for returned order,2499,CREDIT,Refund
+TXN100256,2026-08-13,HDFC Savings,UPI,UBER*IND,Local transport,755,DEBIT,Transport
+TXN100106,2026-08-14,ICICI Credit Card,Card,NETFLIX.COM,Netflix subscription,649,DEBIT,Subscription
+TXN100255,2026-08-14,ICICI Credit Card,Card,CAFE COFFEE DAY,Food / dining,1005,DEBIT,Dining
+TXN100317,2026-08-14,ICICI Credit Card,Card,AJIO,Discretionary purchase,2059,DEBIT,Shopping/Entertainment
+TXN100321,2026-08-14,ICICI Credit Card,Card,MYNTRA,Discretionary purchase,2669,DEBIT,Shopping/Entertainment
+TXN100107,2026-08-16,ICICI Credit Card,Card,SPOTIFY,Spotify subscription,119,DEBIT,Subscription
+TXN100257,2026-08-17,ICICI Credit Card,UPI,GROFERS INDIA,Groceries,1984,DEBIT,Groceries
+TXN100258,2026-08-20,ICICI Credit Card,Card,STARBUCKS,Food / dining,1475,DEBIT,Dining
+TXN100108,2026-08-22,HDFC Savings,Bank Transfer,ICICI CREDIT CARD,Credit card bill payment,24040,DEBIT,Transfer
+TXN100259,2026-08-22,ICICI Credit Card,UPI,UBER,Local transport,310,DEBIT,Transport
+TXN100319,2026-08-23,ICICI Credit Card,Card,NYKAA,Discretionary purchase,2684,DEBIT,Shopping/Entertainment
+TXN100332,2026-08-23,HDFC Savings,ATM,HDFC ATM,Cash withdrawal,7000,DEBIT,Cash
+TXN100260,2026-08-24,HDFC Savings,UPI,MODERN BAZAAR,Groceries,1079,DEBIT,Groceries
+TXN100261,2026-08-24,ICICI Credit Card,Card,GROFERS INDIA,Groceries,2252,DEBIT,Groceries
+TXN100263,2026-08-24,ICICI Credit Card,Card,UBER BV,Local transport,475,DEBIT,Transport
+TXN100312,2026-08-25,ICICI Credit Card,Card,AMAZON,Discretionary purchase,4722,DEBIT,Shopping/Entertainment
+TXN100315,2026-08-25,ICICI Credit Card,Card,NYKAA,Discretionary purchase,1419,DEBIT,Shopping/Entertainment
+TXN100262,2026-08-28,ICICI Credit Card,Card,SWIGGY,Food / dining,507,DEBIT,Dining
+TXN100338,2026-08-28,ICICI Credit Card,Card,SWIGGY,Food / dining,507,DEBIT,Dining
+TXN100264,2026-08-31,ICICI Credit Card,Card,GROFERS INDIA,Groceries,1849,DEBIT,Groceries
+TXN100265,2026-09-05,HDFC Savings,UPI,UBER,Local transport,483,DEBIT,Transport

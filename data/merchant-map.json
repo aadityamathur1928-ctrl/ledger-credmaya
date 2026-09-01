@@ -1,0 +1,22 @@
+{
+  "_provenance": {
+    "generatedBy": "scripts/build-merchant-map.ts using claude-haiku-4-5-20251001, temperature 0",
+    "note": "Deterministic rules in lib/pipeline/normalize.ts resolve case, spacing, '*ORDER'/'*IND' processor suffixes and ' BV'/' India'/' PVT LTD'/' Store' entity suffixes. Only mappings requiring world knowledge are stored here. Reviewed and committed by hand: a human approves this diff before it changes anyone's numbers.",
+    "rawStringCount": 35
+  },
+  "mappings": {
+    "Bundl Technologies": "Swiggy",
+    "GROFERS INDIA": "Blinkit",
+    "NETFLIX.COM": "Netflix",
+    "BSES RAJDHANI": "BSES",
+    "HDFC BANK LOAN": "HDFC Bank Loan",
+    "ZERODHA COIN": "Zerodha Coin",
+    "ICICI CREDIT CARD": "ICICI Credit Card",
+    "HDFC ATM": "HDFC ATM",
+    "PVR INOX": "PVR Inox",
+    "CAFE COFFEE DAY": "Cafe Coffee Day",
+    "MODERN BAZAAR": "Modern Bazaar",
+    "ACME TECHNOLOGIES PVT LTD": "Acme Technologies",
+    "SELF TRANSFER": "Self Transfer"
+  }
+}
