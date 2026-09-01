@@ -3,7 +3,7 @@ import { InsightCard, InsightRunnersUp } from '@/components/InsightCard';
 import { AskBar } from '@/components/AskBar';
 import { YearChart } from '@/components/YearChart';
 import { MonthPicker } from '@/components/MonthPicker';
-import { Card, Chip, Figure, SectionHeading } from '@/components/ui';
+import { Card, Chip, SectionHeading, StatCard } from '@/components/ui';
 import { inr, monthLabel, percent } from '@/lib/format';
 
 /**
@@ -45,10 +45,10 @@ export default async function OverviewPage({
   const negative = (m.savingsRate ?? 0) < 0;
 
   return (
-    <div className="space-y-16">
-      {/* Hero — what you kept */}
+    <div className="space-y-20">
+      {/* Hero */}
       <section>
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="eyebrow">Your briefing</span>
             {m.isPartial && <Chip tone="notice">In progress — excluded from averages</Chip>}
@@ -60,77 +60,89 @@ export default async function OverviewPage({
           />
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center">
           <div>
-            <div className="text-[14px] text-ink-2">
-              In {monthLabel(selected)} you kept
-            </div>
-            <div
-              className={
-                negative
-                  ? 'num mt-3 text-[68px] font-semibold leading-[0.9] text-critical'
-                  : 'num glow-accent mt-3 text-[68px] font-semibold leading-[0.9]'
-              }
-            >
-              {inr(m.surplus)}
-            </div>
-            <div className="mt-4 max-w-[46ch] text-[14px] leading-relaxed text-ink-2">
+            {/* The accent lands on the payoff word, not the whole headline. */}
+            <h1 className="display text-[clamp(44px,6vw,76px)]">
+              In {monthLabel(selected)}
+              <br />
+              you kept{' '}
+              <span className={negative ? 'text-critical' : 'glow-accent'}>
+                {inr(m.surplus)}
+              </span>
+            </h1>
+
+            <p className="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-ink-2">
               {negative ? (
-                <>
-                  You spent more than you earned — the only month in the year that happened.
-                </>
+                <>You spent more than you earned — the only month all year that happened.</>
               ) : (
                 <>
-                  <span className="font-semibold text-ink">{percent(m.savingsRate)}</span> of what
-                  you earned, with{' '}
-                  <span className="num font-semibold text-ink">{inr(m.unallocated)}</span> of it
-                  left unallocated.
+                  That is <span className="font-bold text-ink">{percent(m.savingsRate)}</span> of
+                  everything you earned, and{' '}
+                  <span className="num font-bold text-ink">{inr(m.unallocated)}</span> of it is
+                  still sitting unallocated.
                 </>
               )}
-            </div>
+            </p>
 
-            {/* Income split into kept vs spent. One bar, no legend needed. */}
-            <div className="mt-7 max-w-[420px]">
-              <div className="flex h-2 overflow-hidden rounded-full bg-sunk">
+            {/* Kept vs spent, as one bar. No legend needed. */}
+            <div className="mt-8 max-w-[440px]">
+              <div className="flex h-2.5 overflow-hidden rounded-full bg-sunk">
                 <div
                   className={negative ? 'bg-critical' : 'bg-accent'}
                   style={{
                     width: `${(negative ? 1 : kept) * 100}%`,
-                    boxShadow: negative ? undefined : '0 0 20px var(--accent-glow)',
+                    boxShadow: negative ? undefined : '0 0 24px var(--accent-ring)',
                   }}
                 />
               </div>
-              <div className="mt-2.5 flex justify-between text-[12px] text-ink-3">
-                <span>kept {percent(m.savingsRate, 0)}</span>
-                <span className="num">of {inr(m.income)} earned</span>
+              <div className="mt-3 flex justify-between text-[11px] font-bold uppercase tracking-wider">
+                <span className={negative ? 'text-critical' : 'text-accent'}>
+                  kept {percent(m.savingsRate, 0)}
+                </span>
+                <span className="num text-ink-3">of {inr(m.income)} earned</span>
               </div>
             </div>
           </div>
 
-          {/* Supporting figures */}
-          <Card className="lg:w-[380px]">
-            <div className="grid grid-cols-2 gap-x-6 gap-y-7 p-6">
-              <Figure
-                label="Spent"
-                value={inr(m.expenditure)}
-                hint={
-                  vsTypical !== null && !m.isPartial ? (
-                    <span className={vsTypical > 0.02 ? 'text-critical' : 'text-ink-3'}>
-                      {vsTypical > 0 ? '↑' : '↓'} {Math.abs(vsTypical * 100).toFixed(0)}% vs
-                      typical
-                    </span>
-                  ) : undefined
-                }
-              />
-              <Figure label="Earned" value={inr(m.income)} hint="Flat all year" />
-              <Figure label="Invested" value={inr(m.investments)} hint="SIP — not spending" />
-              <Figure
-                label="Unallocated"
-                value={inr(m.unallocated)}
-                hint="Sitting in your account"
-              />
-            </div>
-          </Card>
+          {/* Stat cards — the unit of layout. */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <StatCard
+              label="Spent"
+              value={inr(m.expenditure)}
+              ring={Math.min(1, m.expenditure / Math.max(1, m.income))}
+              badge={percent(m.expenditure / Math.max(1, m.income), 0)}
+              tone={vsTypical !== null && vsTypical > 0.02 ? 'critical' : 'default'}
+              hint={
+                vsTypical !== null && !m.isPartial ? (
+                  <span className={vsTypical > 0.02 ? 'text-critical' : 'text-ink-3'}>
+                    {vsTypical > 0 ? '↑' : '↓'} {Math.abs(vsTypical * 100).toFixed(0)}% vs typical
+                  </span>
+                ) : undefined
+              }
+            />
+            <StatCard
+              label="Earned"
+              value={inr(m.income)}
+              ring={1}
+              badge="100%"
+              hint="Flat all year"
+            />
+            <StatCard
+              label="Invested"
+              value={inr(m.investments)}
+              ring={m.investments / Math.max(1, m.income)}
+              badge={percent(m.investments / Math.max(1, m.income), 0)}
+              hint="SIP — not spending"
+            />
+            <StatCard
+              label="Unallocated"
+              value={inr(m.unallocated)}
+              ring={Math.max(0, m.unallocated) / Math.max(1, m.income)}
+              badge={percent(Math.max(0, m.unallocated) / Math.max(1, m.income), 0)}
+              hint="Sitting in your account"
+            />
+          </div>
         </div>
       </section>
 
@@ -138,7 +150,7 @@ export default async function OverviewPage({
       <section>
         <SectionHeading
           eyebrow="Ranked by rupees at stake × confidence × how easily you can act"
-          title="Two things worth changing"
+          title="Two things worth" accentWord="changing"
         />
         <div className="grid items-stretch gap-5 lg:grid-cols-2">
           {first && <InsightCard insight={first} rank={1} />}
@@ -152,7 +164,7 @@ export default async function OverviewPage({
       {/* The year */}
       <section>
         <SectionHeading
-          title="The year"
+          title="The" accentWord="year"
           sub="What you earned against what you actually spent. Investments and internal transfers are excluded from spending."
         />
         <Card className="p-6 pt-5">
@@ -183,7 +195,7 @@ export default async function OverviewPage({
       {/* Ask */}
       <section>
         <SectionHeading
-          title="Ask your money"
+          title="Ask your" accentWord="money"
           sub="The model turns your question into a query and the result into a sentence. Every rupee is computed locally."
         />
         <AskBar />

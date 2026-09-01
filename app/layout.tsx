@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
-import { Instrument_Serif, Inter, JetBrains_Mono } from 'next/font/google';
+import { Archivo, Inter, JetBrains_Mono } from 'next/font/google';
 import Link from 'next/link';
 import './globals.css';
 
 /**
- * Instrument Serif for display — sharp and editorial, and unlike the geometric sans
- * every finance app defaults to. Inter for body, JetBrains Mono for tabular figures.
+ * Archivo carries a real width axis, so headlines can be set heavy AND condensed —
+ * the compressed uppercase look the design depends on, without faux-narrow scaling.
  */
-const display = Instrument_Serif({
+const display = Archivo({
   subsets: ['latin'],
-  weight: '400',
+  axes: ['wdth'],
   variable: '--font-display-loaded',
   display: 'swap',
 });
@@ -34,30 +34,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <style>{`
           :root {
-            --font-display: var(--font-display-loaded), ui-serif, Georgia, serif;
+            --font-display: var(--font-display-loaded), "Arial Narrow", system-ui, sans-serif;
             --font-sans: var(--font-sans-loaded), ui-sans-serif, system-ui, sans-serif;
             --font-mono: var(--font-mono-loaded), ui-monospace, Menlo, monospace;
           }
         `}</style>
       </head>
       <body className="min-h-screen">
-        <header className="sticky top-0 z-20 border-b border-line bg-[color:var(--ground)]/80 backdrop-blur-xl">
-          <div className="mx-auto flex max-w-[1140px] items-center justify-between gap-8 px-6 py-3.5">
-            <Link href="/" className="flex items-center gap-2.5">
-              <span
-                aria-hidden
-                className="h-2 w-2 rounded-full bg-accent"
-                style={{ boxShadow: '0 0 12px var(--accent-glow)' }}
-              />
-              <span className="display text-[21px] leading-none">Ledger</span>
+        <header className="sticky top-0 z-20 border-b border-line bg-ground/90 backdrop-blur-xl">
+          <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-8 px-6 py-4">
+            <Link href="/" className="display text-[24px] italic tracking-tight">
+              Ledger
             </Link>
 
-            <nav className="flex items-center gap-1 text-[13.5px]">
+            <nav className="flex items-center gap-1 text-[13px] font-semibold uppercase tracking-wider">
               {NAV.map((n) => (
                 <Link
                   key={n.href}
                   href={n.href}
-                  className="rounded-lg px-3 py-1.5 text-ink-2 transition-colors hover:bg-raised hover:text-ink"
+                  className="rounded-lg px-3 py-2 text-ink-2 transition-colors hover:bg-raised hover:text-ink"
                 >
                   {n.label}
                 </Link>
@@ -66,9 +61,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
 
-        <main className="mx-auto max-w-[1140px] px-6 py-12">{children}</main>
+        <main className="mx-auto max-w-[1180px] px-6 py-12">{children}</main>
 
-        <footer className="mx-auto max-w-[1140px] px-6 pb-16">
+        <footer className="mx-auto max-w-[1180px] px-6 pb-16">
           <p className="max-w-[70ch] border-t border-line pt-6 text-[12.5px] leading-relaxed text-ink-3">
             These are observations from your own transaction data, not financial advice.
             Every figure is computed locally from a single synthetic dataset of 338 transactions.

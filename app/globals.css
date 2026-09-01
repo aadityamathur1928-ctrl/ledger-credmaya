@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 /**
- * Dark consumer-finance palette.
+ * Bold dark athletic treatment.
  *
- * Dark because this is a briefing you read, not a spreadsheet you audit: on a near-black
- * ground the figures themselves carry the page and need no decoration around them.
+ * Acid lime on true black, heavy condensed uppercase display type, stat cards with
+ * visible rings. The energy comes from weight and contrast, not decoration.
  *
- * One accent — mint — spent only on money the user still has. Semantic red/green are
- * separate from it, so "this rose" never reads as "this is branded".
+ * The accent is spent on money the user KEPT. Semantic red stays separate, so "this
+ * went up" never reads as "this is branded".
  *
  * Single-theme by choice: the design commits to one visual world, so every colour is
  * painted explicitly rather than inherited from the host.
@@ -15,30 +15,31 @@
 :root {
   color-scheme: dark;
 
-  --ground: #0a0c10;
-  --surface: #12151c;
-  --raised: #1a1f29;
-  --sunk: #0d1015;
+  --ground: #0a0a0a;
+  --surface: #131313;
+  --raised: #1c1c1c;
+  --sunk: #0f0f0f;
 
-  --ink: #f2f5f8;
-  --ink-2: #9aa6b6;
-  --ink-3: #626d7d;
+  --ink: #ffffff;
+  --ink-2: #a1a1a1;
+  --ink-3: #6b6b6b;
 
-  --line: #1e242e;
-  --line-2: #2a3240;
+  --line: #232323;
+  --line-2: #333333;
 
-  /* The accent. Used for money kept, and almost nothing else. */
-  --accent: #4ade9b;
-  --accent-dim: #2f9d6d;
-  --accent-wash: rgba(74, 222, 155, 0.10);
-  --accent-glow: rgba(74, 222, 155, 0.22);
+  /* Acid lime. The only bright colour on the page. */
+  --accent: #c8f31d;
+  --accent-deep: #a5cc14;
+  --accent-wash: rgba(200, 243, 29, 0.10);
+  --accent-ring: rgba(200, 243, 29, 0.35);
+  --accent-glow: rgba(200, 243, 29, 0.45);
 
-  --critical: #ff6b5a;
-  --critical-wash: rgba(255, 107, 90, 0.10);
-  --notice: #f0b355;
-  --notice-wash: rgba(240, 179, 85, 0.10);
+  --critical: #ff5c47;
+  --critical-wash: rgba(255, 92, 71, 0.12);
+  --notice: #ffb020;
+  --notice-wash: rgba(255, 176, 32, 0.12);
 
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
@@ -54,7 +55,7 @@
   --color-line: var(--line);
   --color-line-2: var(--line-2);
   --color-accent: var(--accent);
-  --color-accent-dim: var(--accent-dim);
+  --color-accent-deep: var(--accent-deep);
   --color-accent-wash: var(--accent-wash);
   --color-critical: var(--critical);
   --color-critical-wash: var(--critical-wash);
@@ -80,33 +81,26 @@ body {
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 /**
- * An ambient wash behind the page. Fixed, so it does not travel with scroll, and
- * pointer-events:none so it never intercepts a click.
+ * The display face: heavy, condensed, uppercase, tight. Every headline in the product
+ * is set this way — it is the single loudest decision in the design.
  */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(1000px 600px at 15% -10%, rgba(74, 222, 155, 0.06), transparent 60%),
-    radial-gradient(800px 500px at 85% 5%, rgba(88, 130, 255, 0.05), transparent 60%);
-}
-
-body > * {
-  position: relative;
-  z-index: 1;
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-wrap: balance;
 }
 
 .num {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .num-mono {
@@ -116,42 +110,52 @@ body > * {
   letter-spacing: -0.03em;
 }
 
-.display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
 .eyebrow {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
-/** The hero figure. The glow is the only place the accent is allowed to bloom. */
+/** The accent, allowed to bloom. Used on the hero figure and the primary action only. */
 .glow-accent {
   color: var(--accent);
-  text-shadow: 0 0 32px var(--accent-glow);
+  text-shadow: 0 0 40px var(--accent-glow);
 }
 
-/** A hairline top edge catches the light, so a card reads as raised rather than drawn. */
-.card-edge {
-  position: relative;
+.btn-accent {
+  background: var(--accent);
+  color: #0a0a0a;
+  font-weight: 700;
+  box-shadow: 0 0 28px var(--accent-ring);
+  transition: box-shadow 150ms ease, transform 150ms ease;
 }
-.card-edge::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+.btn-accent:hover:not(:disabled) {
+  box-shadow: 0 0 40px var(--accent-glow);
+}
+/**
+ * Disabled still has to be legible — an unreadable control reads as broken rather than
+ * as "type something first". Drops to a flat deep lime with no bloom.
+ */
+.btn-accent:disabled {
+  background: var(--accent-deep);
+  color: rgba(10, 10, 10, 0.55);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/** A card that carries the accent gets a lime hairline and an inner bloom. */
+.ring-accent {
+  border-color: rgba(200, 243, 29, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(200, 243, 29, 0.10),
+    0 0 60px -20px var(--accent-ring);
 }
 
 :where(a, button, summary, input, select):focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
   border-radius: 6px;
 }
 
@@ -165,8 +169,8 @@ select option {
 }
 
 ::selection {
-  background: var(--accent-wash);
-  color: var(--accent);
+  background: var(--accent);
+  color: #0a0a0a;
 }
 
 @media (prefers-reduced-motion: reduce) {

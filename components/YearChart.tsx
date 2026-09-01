@@ -63,7 +63,7 @@ export function YearChart({ data }: { data: YearPoint[] }) {
             labelFormatter={(m) => (typeof m === 'string' ? monthLabel(m) : m)}
             formatter={(v, name) => [inr(Number(v)), String(name)]}
           />
-          <Bar dataKey="income" name="Income" fill="var(--line-2)" radius={[3, 3, 0, 0]} />
+          <Bar dataKey="income" name="Income" fill="#2a2a2a" radius={[3, 3, 0, 0]} />
           <Bar dataKey="expenditure" name="Spent" radius={[3, 3, 0, 0]}>
             {data.map((d) => (
               // The outlier month gets its own colour rather than being hidden.
@@ -74,9 +74,9 @@ export function YearChart({ data }: { data: YearPoint[] }) {
             type="monotone"
             dataKey="surplus"
             name="Surplus"
-            stroke="var(--ink-2)"
+            stroke="var(--ink)"
             strokeWidth={1.75}
-            dot={{ r: 2.5, fill: 'var(--ink-2)', strokeWidth: 0 }}
+            dot={{ r: 2.5, fill: 'var(--ink)', strokeWidth: 0 }}
             activeDot={{ r: 4 }}
           />
         </ComposedChart>

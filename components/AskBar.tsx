@@ -98,7 +98,7 @@ export function AskBar() {
         <button
           type="submit"
           disabled={loading || !question.trim()}
-          className="shrink-0 rounded-lg bg-accent px-3.5 py-2 text-[13.5px] font-medium text-white transition-opacity disabled:opacity-40"
+          className="btn-accent shrink-0 rounded-lg px-5 py-2.5 text-[12px] uppercase tracking-wider"
         >
           {loading ? 'Thinking…' : 'Ask'}
         </button>

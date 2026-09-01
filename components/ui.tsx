@@ -6,18 +6,18 @@ export function Card({
   children,
   className,
   as: Tag = 'section',
-  glow,
+  accent,
 }: {
   children: React.ReactNode;
   className?: string;
   as?: 'section' | 'div' | 'article';
-  glow?: boolean;
+  accent?: boolean;
 }) {
   return (
     <Tag
       className={cn(
-        'card-edge overflow-hidden rounded-2xl border border-line bg-surface',
-        glow && 'shadow-[0_0_0_1px_rgba(74,222,155,0.10),0_16px_48px_-24px_rgba(74,222,155,0.20)]',
+        'overflow-hidden rounded-2xl border bg-surface',
+        accent ? 'ring-accent' : 'border-line',
         className,
       )}
     >
@@ -26,23 +26,33 @@ export function Card({
   );
 }
 
+/**
+ * Section headings are set in the display face — heavy, condensed, uppercase — with
+ * the accent falling on the payoff word rather than the whole line.
+ */
 export function SectionHeading({
   eyebrow,
   title,
+  accentWord,
   sub,
   right,
 }: {
   eyebrow?: string;
   title: string;
+  /** Rendered in the accent, appended to the title. */
+  accentWord?: string;
   sub?: string;
   right?: React.ReactNode;
 }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div className="max-w-[62ch]">
-        {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
-        <h2 className="display text-[27px] leading-none">{title}</h2>
-        {sub && <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink-2">{sub}</p>}
+        {eyebrow && <div className="eyebrow mb-2.5">{eyebrow}</div>}
+        <h2 className="display text-[38px]">
+          {title}
+          {accentWord && <span className="text-accent"> {accentWord}</span>}
+        </h2>
+        {sub && <p className="mt-3 text-[13.5px] leading-relaxed text-ink-2">{sub}</p>}
       </div>
       {right && <div className="shrink-0">{right}</div>}
     </div>
@@ -67,7 +77,7 @@ export function Chip({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium ring-1 ring-inset',
+        'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset',
         CHIP_TONE[tone],
       )}
     >
@@ -97,7 +107,7 @@ export function Delta({
   return (
     <span
       className={cn(
-        'num inline-flex items-center gap-1 text-[12.5px] font-semibold',
+        'num inline-flex items-center gap-1 text-[13px] font-bold',
         good ? 'text-accent' : 'text-critical',
         className,
       )}
@@ -109,7 +119,76 @@ export function Delta({
   );
 }
 
-/** A supporting figure in the stat strip. */
+/**
+ * A stat card with a ring badge — the unit of layout in this design.
+ * The ring carries a proportion where one exists, so the badge is information.
+ */
+export function StatCard({
+  label,
+  value,
+  hint,
+  ring,
+  badge,
+  tone = 'default',
+}: {
+  label: string;
+  value: string;
+  hint?: React.ReactNode;
+  /** 0–1. Renders a progress ring. */
+  ring?: number;
+  /** Short text inside the ring, e.g. '32%'. */
+  badge?: string;
+  tone?: 'default' | 'critical' | 'accent';
+}) {
+  const stroke = tone === 'critical' ? 'var(--critical)' : 'var(--accent)';
+  const size = 46;
+  const w = 4;
+  const r = (size - w) / 2;
+  const c = 2 * Math.PI * r;
+  const pct = Math.max(0, Math.min(1, ring ?? 0));
+
+  return (
+    <div className="flex items-center gap-4 rounded-xl border border-line bg-raised p-4">
+      {ring !== undefined && (
+        <div className="relative shrink-0" style={{ width: size, height: size }}>
+          <svg width={size} height={size} className="-rotate-90" aria-hidden>
+            <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--line-2)" strokeWidth={w} />
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={r}
+              fill="none"
+              stroke={stroke}
+              strokeWidth={w}
+              strokeLinecap="round"
+              strokeDasharray={`${pct * c} ${c}`}
+            />
+          </svg>
+          {badge && (
+            <div className="absolute inset-0 grid place-items-center">
+              <span className="num text-[11px] font-bold">{badge}</span>
+            </div>
+          )}
+        </div>
+      )}
+      <div className="min-w-0">
+        <div className="eyebrow">{label}</div>
+        <div
+          className={cn(
+            'num mt-1 text-[21px] font-bold leading-none',
+            tone === 'critical' && 'text-critical',
+            tone === 'accent' && 'text-accent',
+          )}
+        >
+          {value}
+        </div>
+        {hint && <div className="mt-1 text-[12px] leading-snug text-ink-3">{hint}</div>}
+      </div>
+    </div>
+  );
+}
+
+/** A plain figure, for grids where a ring would be noise. */
 export function Figure({
   label,
   value,
@@ -126,18 +205,17 @@ export function Figure({
       <div className="eyebrow">{label}</div>
       <div
         className={cn(
-          'num mt-2.5 text-[25px] font-semibold leading-none',
+          'num mt-2.5 text-[26px] font-bold leading-none',
           tone === 'critical' && 'text-critical',
         )}
       >
         {value}
       </div>
-      <div className="mt-2 min-h-[2.2em] text-[12.5px] leading-snug text-ink-3">{hint}</div>
+      <div className="mt-2 min-h-[2.2em] text-[12px] leading-snug text-ink-3">{hint}</div>
     </div>
   );
 }
 
-/** A horizontal proportion bar. */
 export function Bar({
   fraction,
   tone = 'accent',

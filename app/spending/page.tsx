@@ -58,7 +58,7 @@ export default async function SpendingPage({
         <div>
           <div className="eyebrow mb-3">Where it went</div>
           <div className="flex items-center gap-3">
-            <h1 className="display text-[40px] leading-none">
+            <h1 className="display text-[clamp(38px,5vw,60px)]">
               {monthLabel(selected)}
             </h1>
             {m.isPartial && <Chip tone="notice">In progress</Chip>}
@@ -73,7 +73,7 @@ export default async function SpendingPage({
 
       <section>
         <SectionHeading
-          title="Categories"
+          title="Every" accentWord="category"
           sub="Month-on-month change is suppressed on any category under ₹1,000 — a percentage on a tiny base is noise."
           right={<span className="text-[15px] font-semibold num">{inr(total)}</span>}
         />

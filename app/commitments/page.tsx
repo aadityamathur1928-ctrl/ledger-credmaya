@@ -20,7 +20,7 @@ export default function CommitmentsPage() {
     <div className="space-y-14">
       <div>
         <div className="eyebrow mb-3">Recurring money</div>
-        <h1 className="display text-[40px] leading-none">Commitments</h1>
+        <h1 className="display text-[clamp(38px,5vw,60px)]">Commitments</h1>
         <p className="mt-3 max-w-[70ch] text-[14px] leading-relaxed text-ink-2">
           Detected by rule, not by category label: a stream counts as recurring when it repeats at
           least three times on a stable cadence.
@@ -28,10 +28,10 @@ export default function CommitmentsPage() {
       </div>
 
       <section>
-        <SectionHeading title="Fixed every month" />
+        <SectionHeading title="Fixed every" accentWord="month" />
         <Card className="p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
-            <span className="num text-[40px] font-semibold leading-none">
+            <span className="num text-[46px] font-bold leading-none text-accent">
               {inr(fixedTotal)}
             </span>
             <span className="text-[13.5px] text-ink-2">
@@ -63,7 +63,7 @@ export default function CommitmentsPage() {
 
       <section>
         <SectionHeading
-          title="Recurring but variable"
+          title="Recurring but" accentWord="variable"
           sub="Same cadence, different amount each time — so a range is more honest than an average."
         />
         <Card>
@@ -88,7 +88,7 @@ export default function CommitmentsPage() {
       </section>
 
       <section>
-        <SectionHeading title="All recurring streams" />
+        <SectionHeading title="All recurring" accentWord="streams" />
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[600px] text-[13px]">
             <thead>
@@ -137,7 +137,7 @@ export default function CommitmentsPage() {
 
       {internal.map((s) => (
         <section key={s.merchant}>
-          <SectionHeading title="Not a cost: the credit card bill" />
+          <SectionHeading title="Not a cost:" accentWord="the card bill" />
           <Card className="p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <span className="text-[15px] font-medium">{s.merchant}</span>
