@@ -153,12 +153,19 @@ export async function POST(request: Request) {
     if (e instanceof LlmUnavailableError) {
       return NextResponse.json({ outcome: 'unavailable', message: 'Ask is not configured.' }, { status: 503 });
     }
-    console.error(JSON.stringify({ event: 'ask.failed', qid, error: String(e).slice(0, 200) }));
+    const detail = e instanceof Error ? e.message : String(e);
+    console.error(JSON.stringify({ event: 'ask.failed', qid, error: detail.slice(0, 200) }));
+
+    // A rate limit is not a malformed question — saying so keeps the failure honest
+    // and tells the user the app is fine and the model is busy.
+    const rateLimited = /429|RESOURCE_EXHAUSTED|quota|rate.?limit/i.test(detail);
+
     return NextResponse.json(
       {
-        outcome: 'error',
-        message:
-          "I couldn't turn that into a query I can run. Try asking about a category, a merchant or a month.",
+        outcome: rateLimited ? 'unavailable' : 'error',
+        message: rateLimited
+          ? 'The model is rate-limited right now. Every figure elsewhere in the app is computed locally and is unaffected — this input box is the only thing that degrades.'
+          : "I couldn't turn that into a query I can run. Try asking about a category, a merchant or a month.",
       },
       { status: 200 }, // a failed question is a normal outcome, not a server fault
     );
