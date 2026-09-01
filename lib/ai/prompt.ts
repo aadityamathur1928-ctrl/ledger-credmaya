@@ -88,19 +88,39 @@ Absolute rules:
 - Never give financial advice, name an investment product, or predict the future.
 - No preamble, no markdown, no bullet points. Two sentences maximum.
 - Use Indian digit grouping when writing amounts, e.g. ₹1,50,000.
+- Write percentages as given, e.g. 28.9%. Never print a raw decimal ratio.
 - If the result is empty or zero, say so plainly.`;
 
 export function narrateUserPrompt(question: string, plan: QueryPlan, result: QueryResult): string {
-  // Only computed values cross this boundary — never a transaction row.
+  /**
+   * Only computed values cross this boundary — never a transaction row.
+   *
+   * Every number is pre-rounded here. A raw ratio like 0.28865228636717477 handed to a
+   * model that is told to restate rather than derive will be restated *verbatim*, and
+   * a seventeen-decimal float in a consumer sentence is a presentation bug caused by
+   * what we sent, not by the model. Rounding at the boundary is the fix.
+   */
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+
   const payload = {
     question: question.slice(0, 300),
     computed: {
       metric: plan.metric,
-      value: result.value,
+      value: result.value === null ? null : round2(result.value),
       unit: result.unit,
       matchedTransactions: result.matchedCount,
-      groups: result.groups.slice(0, 12),
-      comparison: result.comparison,
+      groups: result.groups.slice(0, 12).map((g) => ({ key: g.key, value: round2(g.value) })),
+      comparison: result.comparison
+        ? {
+            previousValue: round2(result.comparison.value),
+            change: round2(result.comparison.delta),
+            // A percentage, already formatted. Never a bare ratio.
+            changePercent:
+              result.comparison.deltaPct === null
+                ? null
+                : `${(result.comparison.deltaPct * 100).toFixed(1)}%`,
+          }
+        : undefined,
       whatWasComputed: result.explanation,
     },
   };

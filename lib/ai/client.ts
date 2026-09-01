@@ -8,6 +8,7 @@ import {
 import { geminiProvider } from './providers/gemini';
 import { anthropicProvider } from './providers/anthropic';
 import { openaiProvider } from './providers/openai';
+import { azureProvider } from './providers/azure';
 
 /**
  * The only place a model is called at runtime.
@@ -23,6 +24,8 @@ import { openaiProvider } from './providers/openai';
  * frontier one. Overridable by env var for the interview/demo.
  */
 const DEFAULT_MODEL: Record<string, string> = {
+  // Azure names a *deployment*, not a model, so it comes from the environment.
+  azure: '',
   gemini: 'gemini-3.6-flash',
   anthropic: 'claude-opus-5',
   openai: 'gpt-4o-mini',
@@ -52,6 +55,21 @@ function buildProvider(): ModelProvider {
   const model = process.env.LLM_MODEL?.trim() || DEFAULT_MODEL[spec.id];
 
   switch (spec.id) {
+    case 'azure': {
+      const endpoint = process.env.AZURE_OPENAI_ENDPOINT?.trim();
+      const deployment = process.env.AZURE_OPENAI_DEPLOYMENT?.trim();
+      if (!endpoint || !deployment) {
+        throw new LlmUnavailableError(
+          'Azure needs AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_DEPLOYMENT alongside the key',
+        );
+      }
+      return azureProvider(
+        apiKey,
+        endpoint,
+        deployment,
+        process.env.AZURE_OPENAI_API_VERSION?.trim() || '2025-03-01-preview',
+      );
+    }
     case 'gemini':
       return geminiProvider(apiKey, model);
     case 'anthropic':
@@ -65,7 +83,10 @@ function buildProvider(): ModelProvider {
 export function activeModelLabel(): string | null {
   const spec = configuredProvider();
   if (!spec) return null;
-  const model = process.env.LLM_MODEL?.trim() || DEFAULT_MODEL[spec.id];
+  const model =
+    spec.id === 'azure'
+      ? (process.env.AZURE_OPENAI_DEPLOYMENT?.trim() ?? 'deployment')
+      : process.env.LLM_MODEL?.trim() || DEFAULT_MODEL[spec.id];
   return `${spec.label} · ${model}`;
 }
 

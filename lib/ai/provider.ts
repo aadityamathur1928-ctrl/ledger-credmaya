@@ -32,7 +32,7 @@ export class LlmUnavailableError extends Error {}
  * Adding a provider means adding a case here and a file next to it. No other part of
  * the application changes.
  */
-export type ProviderId = 'gemini' | 'anthropic' | 'openai';
+export type ProviderId = 'azure' | 'gemini' | 'anthropic' | 'openai';
 
 interface ProviderSpec {
   id: ProviderId;
@@ -41,6 +41,7 @@ interface ProviderSpec {
 }
 
 export const PROVIDERS: ProviderSpec[] = [
+  { id: 'azure', envVar: 'AZURE_OPENAI_API_KEY', label: 'Azure OpenAI' },
   { id: 'gemini', envVar: 'GEMINI_API_KEY', label: 'Google Gemini' },
   { id: 'anthropic', envVar: 'ANTHROPIC_API_KEY', label: 'Anthropic Claude' },
   { id: 'openai', envVar: 'OPENAI_API_KEY', label: 'OpenAI' },
