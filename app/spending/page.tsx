@@ -53,12 +53,16 @@ export default async function SpendingPage({
     : null;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <h1 className="text-[22px] font-semibold tracking-tight">Spending</h1>
-          <span className="text-[14px] text-ink-muted">{monthLabel(selected)}</span>
-          {m.isPartial && <Chip tone="warn">In progress</Chip>}
+        <div>
+          <div className="eyebrow mb-2">Where it went</div>
+          <div className="flex items-center gap-3">
+            <h1 className="display text-[34px] font-semibold leading-none">
+              {monthLabel(selected)}
+            </h1>
+            {m.isPartial && <Chip tone="notice">In progress</Chip>}
+          </div>
         </div>
         <MonthPicker
           months={months}
@@ -69,9 +73,9 @@ export default async function SpendingPage({
 
       <section>
         <SectionHeading
-          title="Where it went"
+          title="Categories"
           sub="Month-on-month change is suppressed on any category under ₹1,000 — a percentage on a tiny base is noise."
-          right={<span className="text-[15px] font-semibold tnum">{inr(total)}</span>}
+          right={<span className="text-[15px] font-semibold num">{inr(total)}</span>}
         />
         <Card>
           {rows.map((r) => (
@@ -80,7 +84,7 @@ export default async function SpendingPage({
                 href={`/spending?month=${selected}&category=${
                   openCategory === r.category ? '' : encodeURIComponent(r.category)
                 }`}
-                className="block px-4 py-3.5 transition-colors hover:bg-ground"
+                className="block px-4 py-3.5 transition-colors hover:bg-surface-sunk"
               >
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <div className="min-w-0 flex-1">
@@ -88,16 +92,16 @@ export default async function SpendingPage({
                       <span className="text-[14px] font-medium">
                         {r.category}
                         {r.rising && (
-                          <span className="ml-2 text-[11.5px] font-normal text-up">
+                          <span className="ml-2 text-[11.5px] font-normal text-critical">
                             above its 3-month average
                           </span>
                         )}
                       </span>
-                      <span className="text-[14px] tnum">{inr(r.amount)}</span>
+                      <span className="text-[14px] num">{inr(r.amount)}</span>
                     </div>
                     <div className="mt-2 flex items-center gap-3">
                       <Bar fraction={r.amount / max} tone={r.rising ? 'accent' : 'muted'} />
-                      <span className="w-14 shrink-0 text-right text-[12px] tnum text-ink-muted">
+                      <span className="w-14 shrink-0 text-right text-[12px] num text-ink-2">
                         {percent(r.amount / total, 0)}
                       </span>
                     </div>
@@ -111,8 +115,8 @@ export default async function SpendingPage({
               </a>
 
               {openCategory === r.category && drill && (
-                <div className="border-t border-line bg-ground px-4 py-3">
-                  <div className="mb-2 text-[11.5px] font-medium uppercase tracking-wide text-ink-faint">
+                <div className="border-t border-line bg-surface-sunk px-4 py-3">
+                  <div className="mb-2 text-[11.5px] font-medium uppercase tracking-wide text-ink-3">
                     By merchant — canonical names, so Uber&rsquo;s four spellings are one line
                   </div>
                   {drill.map((d) => (
@@ -122,22 +126,22 @@ export default async function SpendingPage({
                     >
                       <span>
                         {d.merchant}
-                        <span className="ml-1.5 text-[12px] text-ink-faint">
+                        <span className="ml-1.5 text-[12px] text-ink-3">
                           {d.count} txn{d.count === 1 ? '' : 's'}
                         </span>
                       </span>
-                      <span className="tnum">{inr(d.amount)}</span>
+                      <span className="num">{inr(d.amount)}</span>
                     </div>
                   ))}
                   {drill.length === 0 && (
-                    <p className="text-[13px] text-ink-muted">No transactions this month.</p>
+                    <p className="text-[13px] text-ink-2">No transactions this month.</p>
                   )}
                 </div>
               )}
             </div>
           ))}
         </Card>
-        <p className="mt-2 px-1 text-[12.5px] leading-relaxed text-ink-muted">
+        <p className="mt-2 px-1 text-[12.5px] leading-relaxed text-ink-2">
           Cash withdrawals sit in their own line. We do not guess what ₹20,000 of ATM cash was spent
           on — about 1.9% of the year&rsquo;s spending is deliberately invisible rather than
           falsely precise.

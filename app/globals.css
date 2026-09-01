@@ -1,68 +1,143 @@
 @import "tailwindcss";
 
 /**
- * A calm consumer palette. Warm off-white ground, near-black ink, one accent.
- * Spending "up" is bad, so up/down colours are semantic — and never the only signal
- * (every delta also carries an arrow and a sign).
+ * Design tokens.
+ *
+ * Subject: Indian personal finance. The palette is ink-blue and copper rather than the
+ * green every finance app reaches for — copper because the product is about where money
+ * physically went, and it stays warm against a cool ground.
+ *
+ * Semantic colours (critical / positive) are deliberately separate from the accent, so
+ * "this rose" never reads as "this is branded".
  */
 :root {
-  --ground: #faf9f7;
+  /* Neutrals, biased cool toward the accent rather than pure grey. */
+  --ground: #f6f7f9;
   --surface: #ffffff;
-  --ink: #16150f;
-  --ink-muted: #6b6659;
-  --ink-faint: #97918a;
-  --line: #e8e4dd;
-  --line-strong: #d6d0c6;
+  --surface-sunk: #f1f3f6;
 
-  --accent: #2f5d50;      /* deep green — the brand mark */
-  --accent-soft: #eaf1ee;
+  --ink: #0d1b2a;
+  --ink-2: #46566a;
+  --ink-3: #7d8b9c;
 
-  --up: #a33a2c;          /* spending rose: bad */
-  --up-soft: #fbeeec;
-  --down: #2f6b4f;        /* spending fell: good */
-  --down-soft: #ecf4ef;
-  --warn: #8a6420;
-  --warn-soft: #fbf3e4;
+  --line: #e3e7ec;
+  --line-2: #cdd4dd;
+
+  /* One accent, spent carefully. */
+  --accent: #b8622f;
+  --accent-ink: #8f4a22;
+  --accent-wash: #fdf2ec;
+
+  /* Semantic. For spending, up is bad — never colour alone, always with an arrow. */
+  --critical: #8c2f22;
+  --critical-wash: #fbeeec;
+  --positive: #1f6f5c;
+  --positive-wash: #ecf5f2;
+  --notice: #8a6420;
+  --notice-wash: #fbf4e6;
+
+  --shadow-sm: 0 1px 2px rgb(13 27 42 / 0.04), 0 1px 3px rgb(13 27 42 / 0.03);
+  --shadow-md: 0 2px 4px rgb(13 27 42 / 0.04), 0 8px 20px -6px rgb(13 27 42 / 0.10);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 @theme inline {
   --color-ground: var(--ground);
   --color-surface: var(--surface);
+  --color-surface-sunk: var(--surface-sunk);
   --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-faint: var(--ink-faint);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
   --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
+  --color-line-2: var(--line-2);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-up: var(--up);
-  --color-up-soft: var(--up-soft);
-  --color-down: var(--down);
-  --color-down-soft: var(--down-soft);
-  --color-warn: var(--warn);
-  --color-warn-soft: var(--warn-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+  --color-critical: var(--critical);
+  --color-critical-wash: var(--critical-wash);
+  --color-positive: var(--positive);
+  --color-positive-wash: var(--positive-wash);
+  --color-notice: var(--notice);
+  --color-notice-wash: var(--notice-wash);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --shadow-card: var(--shadow-sm);
+  --shadow-lift: var(--shadow-md);
 }
 
 * {
   border-color: var(--line);
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background: var(--ground);
   color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  font-feature-settings: "cv02", "cv03", "cv04";
+  text-rendering: optimizeLegibility;
 }
 
-/** Figures line up in columns. Non-negotiable for a financial table. */
-.tnum {
+/**
+ * Figures.
+ *
+ * `.num` is the default: the sans face with tabular figures. It aligns in a column
+ * without monospace's wide advance width, which makes large amounts look gappy.
+ * `.num-mono` is for dense tabular data where the column itself is the point.
+ */
+.num {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
+  letter-spacing: -0.015em;
+}
+
+.num-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.02em;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/** Uppercase micro-labels need tracking to stay legible. */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+:where(a, button, summary, input, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
 }
 
 ::selection {
-  background: var(--accent-soft);
+  background: var(--accent-wash);
+  color: var(--accent-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

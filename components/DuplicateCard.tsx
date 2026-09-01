@@ -29,11 +29,11 @@ export function DuplicateCard({ rows, total }: { rows: DuplicateRow[]; total: nu
       <SectionHeading
         title="Possible duplicate charges"
         sub={`${rows.length} transactions match an earlier charge exactly. They are already excluded from your totals.`}
-        right={<span className="text-[15px] font-semibold tnum">{inr(total)}</span>}
+        right={<span className="text-[15px] font-semibold num">{inr(total)}</span>}
       />
       <Card>
         {open.length === 0 ? (
-          <p className="p-5 text-[13.5px] text-ink-muted">
+          <p className="p-5 text-[13.5px] text-ink-2">
             All {rows.length} reviewed. Totals are unchanged — flagged duplicates were never
             counted.
           </p>
@@ -46,19 +46,19 @@ export function DuplicateCard({ rows, total }: { rows: DuplicateRow[]; total: nu
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[13.5px] font-medium">{r.merchant}</span>
-                  <span className="text-[12.5px] tnum text-ink-faint">{dateLabel(r.date)}</span>
+                  <span className="text-[12.5px] num text-ink-3">{dateLabel(r.date)}</span>
                 </div>
-                <div className="mt-0.5 text-[12px] text-ink-faint">
+                <div className="mt-0.5 text-[12px] text-ink-3">
                   {r.transactionId} matches {r.duplicateOf} · {r.account}
                 </div>
               </div>
-              <span className="text-[14px] tnum">{inr(r.amount)}</span>
+              <span className="text-[14px] num">{inr(r.amount)}</span>
               <div className="flex gap-1.5">
                 <button
                   onClick={() =>
                     setResolved((s) => ({ ...s, [r.transactionId]: 'confirmed' }))
                   }
-                  className="rounded-md border border-line px-2.5 py-1 text-[12.5px] transition-colors hover:border-line-strong"
+                  className="rounded-md border border-line px-2.5 py-1 text-[12.5px] transition-colors hover:border-line-2"
                 >
                   It&rsquo;s a duplicate
                 </button>
@@ -66,7 +66,7 @@ export function DuplicateCard({ rows, total }: { rows: DuplicateRow[]; total: nu
                   onClick={() =>
                     setResolved((s) => ({ ...s, [r.transactionId]: 'dismissed' }))
                   }
-                  className="rounded-md border border-line px-2.5 py-1 text-[12.5px] text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
+                  className="rounded-md border border-line px-2.5 py-1 text-[12.5px] text-ink-2 transition-colors hover:border-line-2 hover:text-ink"
                 >
                   It&rsquo;s real
                 </button>
@@ -76,7 +76,7 @@ export function DuplicateCard({ rows, total }: { rows: DuplicateRow[]; total: nu
         )}
       </Card>
       {Object.keys(resolved).length > 0 && open.length > 0 && (
-        <p className="mt-2 px-1 text-[12px] text-ink-faint">
+        <p className="mt-2 px-1 text-[12px] text-ink-3">
           {Object.keys(resolved).length} reviewed this session. With no database, these decisions
           are not persisted — see the README.
         </p>

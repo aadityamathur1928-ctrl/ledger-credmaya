@@ -2,67 +2,73 @@ import type { Insight } from '@/lib/finance/insights';
 import { Card, Chip } from './ui';
 
 /**
- * One of the two observations. A headline, the number, one line of evidence,
- * one concrete action. Nothing else — this is the whole point of the app.
+ * One of the two observations.
+ *
+ * The rank rail encodes something true — where the rubric placed this — rather than
+ * decorating. The figure appears once, in the card's own hierarchy, not twice.
  */
 export function InsightCard({ insight, rank }: { insight: Insight; rank: number }) {
   return (
-    <Card className="p-5">
-      <div className="flex items-start justify-between gap-4">
+    <Card lift className="relative flex flex-col overflow-hidden pl-1">
+      <span
+        aria-hidden
+        className="absolute inset-y-0 left-0 w-1"
+        style={{ background: rank === 1 ? 'var(--accent)' : 'var(--line-2)' }}
+      />
+      <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center gap-2">
-          <span className="grid h-5 w-5 place-items-center rounded-full bg-accent text-[11px] font-semibold text-white">
-            {rank}
-          </span>
-          {insight.lowData && <Chip tone="warn">Based on under 3 months</Chip>}
+          <span className="eyebrow">Observation {rank}</span>
+          {insight.lowData && <Chip tone="notice">Under 3 months of data</Chip>}
         </div>
-        <span className="shrink-0 text-[19px] font-semibold tracking-tight tnum text-accent">
-          {insight.figure}
-        </span>
-      </div>
 
-      <h3 className="mt-3 text-[17px] font-semibold leading-snug tracking-tight">
-        {insight.headline}
-      </h3>
+        <h3 className="display mt-3 text-[21px] font-semibold leading-[1.25]">
+          {insight.headline}
+        </h3>
 
-      <p className="mt-2 text-[13.5px] leading-relaxed text-ink-muted">{insight.evidence}</p>
+        <p className="mt-3 max-w-[52ch] text-[14px] leading-relaxed text-ink-2">
+          {insight.evidence}
+        </p>
 
-      <div className="mt-4 border-t border-line pt-3">
-        <div className="text-[11.5px] font-medium uppercase tracking-wide text-ink-faint">
-          What to do
+        {/* mt-auto pins the action block to the bottom, so both cards align on it. */}
+        <div className="mt-auto pt-5">
+          <div className="rounded-xl bg-surface-sunk p-4">
+            <div className="eyebrow mb-1.5">What to do</div>
+            <p className="text-[13.5px] leading-relaxed text-ink">{insight.action}</p>
+          </div>
         </div>
-        <p className="mt-1 text-[13.5px] leading-relaxed">{insight.action}</p>
       </div>
     </Card>
   );
 }
 
-/** The ranked runners-up, collapsed. Present so the ranking is visible, not hidden. */
+/** The ranked runners-up. Present so the ranking is visible rather than hidden. */
 export function InsightRunnersUp({ insights }: { insights: Insight[] }) {
   if (insights.length === 0) return null;
   return (
-    <details className="group rounded-xl border border-line bg-surface">
-      <summary className="cursor-pointer list-none px-5 py-3.5 text-[13.5px] text-ink-muted marker:hidden hover:text-ink">
-        <span className="font-medium text-ink">{insights.length} more observations</span>{' '}
-        ranked below these two
-        <span className="float-right text-ink-faint transition-transform group-open:rotate-90">›</span>
+    <details className="group">
+      <summary className="flex cursor-pointer items-center gap-2 py-2 text-[13px] text-ink-2 transition-colors hover:text-ink">
+        <span
+          aria-hidden
+          className="text-ink-3 transition-transform group-open:rotate-90"
+        >
+          ›
+        </span>
+        <span className="font-medium">{insights.length} more observations</span>
+        <span className="text-ink-3">the rubric ranked below these two</span>
       </summary>
-      <div className="border-t border-line">
+
+      <Card className="mt-1 divide-y divide-line">
         {insights.map((i, idx) => (
-          <div
-            key={i.kind}
-            className="flex items-baseline justify-between gap-4 border-b border-line px-5 py-3 last:border-b-0"
-          >
-            <div className="min-w-0">
-              <div className="flex items-baseline gap-2">
-                <span className="text-[12px] tnum text-ink-faint">{idx + 3}</span>
-                <span className="text-[13.5px] font-medium">{i.headline}</span>
-              </div>
-              <p className="mt-0.5 pl-5 text-[12.5px] leading-relaxed text-ink-muted">{i.action}</p>
+          <div key={i.kind} className="flex items-baseline gap-4 px-5 py-3.5">
+            <span className="num w-5 shrink-0 text-[12px] text-ink-3">{idx + 3}</span>
+            <div className="min-w-0 flex-1">
+              <div className="text-[13.5px] font-medium leading-snug">{i.headline}</div>
+              <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink-3">{i.action}</p>
             </div>
-            <span className="shrink-0 text-[13px] tnum text-ink-muted">{i.figure}</span>
+            <span className="num shrink-0 text-[13px] text-ink-2">{i.figure}</span>
           </div>
         ))}
-      </div>
+      </Card>
     </details>
   );
 }

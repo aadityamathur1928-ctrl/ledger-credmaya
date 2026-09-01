@@ -17,12 +17,13 @@ export default function CommitmentsPage() {
   const annualTotal = costs.reduce((s, x) => s + x.annualisedCost, 0);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       <div>
-        <h1 className="text-[22px] font-semibold tracking-tight">Commitments</h1>
-        <p className="mt-1 text-[13.5px] text-ink-muted">
-          Detected by rule, not by category label: a stream is recurring when it repeats at least
-          three times on a stable cadence.
+        <div className="eyebrow mb-2">Recurring money</div>
+        <h1 className="display text-[34px] font-semibold leading-none">Commitments</h1>
+        <p className="mt-3 max-w-[70ch] text-[14px] leading-relaxed text-ink-2">
+          Detected by rule, not by category label: a stream counts as recurring when it repeats at
+          least three times on a stable cadence.
         </p>
       </div>
 
@@ -30,10 +31,10 @@ export default function CommitmentsPage() {
         <SectionHeading title="Fixed every month" />
         <Card className="p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
-            <span className="text-[30px] font-semibold leading-none tracking-tight tnum">
+            <span className="text-[30px] font-semibold leading-none tracking-tight num">
               {inr(fixedTotal)}
             </span>
-            <span className="text-[13.5px] text-ink-muted">
+            <span className="text-[13.5px] text-ink-2">
               {percent(fixedTotal / medianIncome)} of your monthly income, committed before you
               decide anything
             </span>
@@ -46,11 +47,11 @@ export default function CommitmentsPage() {
               >
                 <div>
                   <span className="font-medium">{s.merchant}</span>
-                  <span className="ml-2 text-[12.5px] text-ink-faint">{s.category}</span>
+                  <span className="ml-2 text-[12.5px] text-ink-3">{s.category}</span>
                 </div>
                 <div className="flex items-baseline gap-5 text-right">
-                  <span className="w-24 tnum">{inr(s.medianAmount)}</span>
-                  <span className="w-24 text-[12.5px] tnum text-ink-muted">
+                  <span className="w-24 num">{inr(s.medianAmount)}</span>
+                  <span className="w-24 text-[12.5px] num text-ink-2">
                     {inr(s.annualisedCost)}/yr
                   </span>
                 </div>
@@ -73,14 +74,14 @@ export default function CommitmentsPage() {
             >
               <div className="min-w-0 flex-1">
                 <span className="font-medium">{s.merchant}</span>
-                <span className="ml-2 text-[12.5px] text-ink-faint">
+                <span className="ml-2 text-[12.5px] text-ink-3">
                   {s.category} · {s.occurrences} charges · next around {dateLabel(s.nextExpected)}
                 </span>
               </div>
-              <span className="text-[12.5px] tnum text-ink-muted">
+              <span className="text-[12.5px] num text-ink-2">
                 {inr(s.minAmount)}–{inr(s.maxAmount)}
               </span>
-              <span className="w-24 text-right tnum">{inr(s.medianAmount)}</span>
+              <span className="w-24 text-right num">{inr(s.medianAmount)}</span>
             </div>
           ))}
         </Card>
@@ -91,7 +92,7 @@ export default function CommitmentsPage() {
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[600px] text-[13px]">
             <thead>
-              <tr className="border-b border-line text-left text-[11.5px] uppercase tracking-wide text-ink-faint">
+              <tr className="border-b border-line text-left text-[11.5px] uppercase tracking-wide text-ink-3">
                 <th className="px-4 py-2.5 font-medium">Merchant</th>
                 <th className="px-4 py-2.5 font-medium">Cadence</th>
                 <th className="px-4 py-2.5 text-right font-medium">Median</th>
@@ -111,25 +112,25 @@ export default function CommitmentsPage() {
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-2.5 text-ink-muted">
+                  <td className="px-4 py-2.5 text-ink-2">
                     {s.cadence} · {s.stability}
                   </td>
-                  <td className="px-4 py-2.5 text-right tnum">{inr(s.medianAmount)}</td>
-                  <td className="px-4 py-2.5 text-right tnum">
+                  <td className="px-4 py-2.5 text-right num-mono">{inr(s.medianAmount)}</td>
+                  <td className="px-4 py-2.5 text-right num-mono">
                     {s.isInternalTransfer ? (
-                      <span className="text-ink-faint">not a cost</span>
+                      <span className="text-ink-3">not a cost</span>
                     ) : (
                       inr(s.annualisedCost)
                     )}
                   </td>
-                  <td className="px-4 py-2.5 tnum text-ink-muted">{dateLabel(s.firstSeen)}</td>
-                  <td className="px-4 py-2.5 tnum text-ink-muted">{dateLabel(s.nextExpected)}</td>
+                  <td className="px-4 py-2.5 num-mono text-ink-2">{dateLabel(s.firstSeen)}</td>
+                  <td className="px-4 py-2.5 num-mono text-ink-2">{dateLabel(s.nextExpected)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </Card>
-        <p className="mt-2 px-1 text-[12.5px] text-ink-muted">
+        <p className="mt-2 px-1 text-[12.5px] text-ink-2">
           Real recurring costs total {inr(annualTotal)} a year.
         </p>
       </section>
@@ -140,11 +141,11 @@ export default function CommitmentsPage() {
           <Card className="p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <span className="text-[15px] font-medium">{s.merchant}</span>
-              <span className="text-[15px] tnum">
+              <span className="text-[15px] num">
                 {inr(s.minAmount)}–{inr(s.maxAmount)} monthly
               </span>
             </div>
-            <p className="mt-3 text-[13.5px] leading-relaxed text-ink-muted">
+            <p className="mt-3 text-[13.5px] leading-relaxed text-ink-2">
               {s.occurrences} payments from your savings account to your credit card. This is money
               moving between two accounts you own, so it is classified as an internal transfer and
               excluded from spending entirely. Counting it as expenditure would double-count every

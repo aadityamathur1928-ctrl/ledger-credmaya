@@ -46,7 +46,7 @@ export function CsvUpload() {
         sub="Parsed in the request and discarded. Nothing is written to disk, logged or stored — there is no database to store it in."
       />
       <Card className="p-5">
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3 py-2 text-[13.5px] transition-colors hover:border-line-strong">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3 py-2 text-[13.5px] transition-colors hover:border-line-2">
           <input
             type="file"
             accept=".csv,text/csv"
@@ -58,12 +58,12 @@ export function CsvUpload() {
           />
           {state.kind === 'busy' ? 'Computing…' : 'Choose a CSV'}
         </label>
-        <span className="ml-3 text-[12.5px] text-ink-faint">
+        <span className="ml-3 text-[12.5px] text-ink-3">
           Needs the same nine columns as the sample dataset.
         </span>
 
         {state.kind === 'error' && (
-          <p className="mt-4 border-t border-line pt-4 text-[13.5px] text-ink-muted">
+          <p className="mt-4 border-t border-line pt-4 text-[13.5px] text-ink-2">
             {state.message}
           </p>
         )}
@@ -75,7 +75,7 @@ export function CsvUpload() {
                 {state.summary.transactions} transactions · {state.summary.months} complete months
               </Chip>
               {state.summary.skippedRows > 0 && (
-                <Chip tone="warn">{state.summary.skippedRows} rows skipped as invalid</Chip>
+                <Chip tone="notice">{state.summary.skippedRows} rows skipped as invalid</Chip>
               )}
               {state.summary.duplicates > 0 && (
                 <Chip>
@@ -93,17 +93,17 @@ export function CsvUpload() {
                 ['Savings rate', percent(state.summary.savingsRate)],
               ].map(([label, value]) => (
                 <div key={label}>
-                  <div className="text-[11.5px] uppercase tracking-wide text-ink-faint">{label}</div>
-                  <div className="mt-0.5 text-[17px] font-semibold tnum">{value}</div>
+                  <div className="text-[11.5px] uppercase tracking-wide text-ink-3">{label}</div>
+                  <div className="mt-0.5 text-[17px] font-semibold num">{value}</div>
                 </div>
               ))}
             </div>
 
             {state.summary.topInsight && (
               <p className="mt-4 border-t border-line pt-3 text-[13.5px]">
-                <span className="text-ink-faint">Top observation · </span>
+                <span className="text-ink-3">Top observation · </span>
                 <span className="font-medium">{state.summary.topInsight.headline}</span>{' '}
-                <span className="tnum text-accent">{state.summary.topInsight.figure}</span>
+                <span className="num text-accent-ink">{state.summary.topInsight.figure}</span>
               </p>
             )}
           </div>

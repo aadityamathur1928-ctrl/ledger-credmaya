@@ -91,7 +91,7 @@ export function AskBar() {
           placeholder="Ask about your money…"
           aria-label="Ask a question about your spending"
           maxLength={500}
-          className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-[14px] outline-none placeholder:text-ink-faint"
+          className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-[14px] outline-none placeholder:text-ink-3"
         />
         <button
           type="submit"
@@ -111,7 +111,7 @@ export function AskBar() {
               setQuestion(e);
               void ask(e);
             }}
-            className="rounded-full border border-line px-2.5 py-1 text-[12px] text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
+            className="rounded-full border border-line px-2.5 py-1 text-[12px] text-ink-2 transition-colors hover:border-line-2 hover:text-ink"
           >
             {e}
           </button>
@@ -124,14 +124,14 @@ export function AskBar() {
             <div>
               {/* The number comes from the engine. The sentence is the only LLM output. */}
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[24px] font-semibold tracking-tight tnum">
+                <span className="text-[24px] font-semibold tracking-tight num">
                   {formatValue(res.result.value, res.result.unit)}
                 </span>
                 {res.result.comparison && (
                   <span
                     className={cn(
-                      'text-[13px] font-medium tnum',
-                      res.result.comparison.delta > 0 ? 'text-up' : 'text-down',
+                      'text-[13px] font-medium num',
+                      res.result.comparison.delta > 0 ? 'text-critical' : 'text-positive',
                     )}
                   >
                     {res.result.comparison.delta > 0 ? '↑' : '↓'}{' '}
@@ -149,8 +149,8 @@ export function AskBar() {
                 <div className="mt-3 grid gap-1 border-t border-line pt-3 sm:grid-cols-2">
                   {res.result.groups.slice(0, 12).map((g) => (
                     <div key={g.key} className="flex items-baseline justify-between gap-3 py-0.5">
-                      <span className="truncate text-[13px] text-ink-muted">{groupLabel(g.key)}</span>
-                      <span className="shrink-0 text-[13px] tnum">{inr(g.value)}</span>
+                      <span className="truncate text-[13px] text-ink-2">{groupLabel(g.key)}</span>
+                      <span className="shrink-0 text-[13px] num">{inr(g.value)}</span>
                     </div>
                   ))}
                 </div>
@@ -158,7 +158,7 @@ export function AskBar() {
 
               {res.result.matched.length > 0 && (
                 <details className="mt-3 border-t border-line pt-3">
-                  <summary className="cursor-pointer text-[12.5px] text-ink-muted hover:text-ink">
+                  <summary className="cursor-pointer text-[12.5px] text-ink-2 hover:text-ink">
                     {res.result.matchedCount} transaction
                     {res.result.matchedCount === 1 ? '' : 's'} behind this number
                   </summary>
@@ -168,28 +168,28 @@ export function AskBar() {
                         key={t.transactionId}
                         className="flex items-baseline justify-between gap-3 border-b border-line py-1.5 text-[12.5px] last:border-b-0"
                       >
-                        <span className="w-[84px] shrink-0 tnum text-ink-faint">
+                        <span className="w-[84px] shrink-0 num text-ink-3">
                           {dateLabel(t.date)}
                         </span>
                         <span className="flex-1 truncate">{t.merchant}</span>
-                        <span className="shrink-0 tnum">{inr(t.amount)}</span>
+                        <span className="shrink-0 num">{inr(t.amount)}</span>
                       </div>
                     ))}
                   </div>
                 </details>
               )}
 
-              <p className="mt-3 text-[11.5px] leading-relaxed text-ink-faint">
+              <p className="mt-3 text-[11.5px] leading-relaxed text-ink-3">
                 Every figure here was computed from your transactions in TypeScript. The model
                 only turned your question into a query and the result into a sentence.
               </p>
             </div>
           ) : (
             <div className="flex items-start gap-2.5">
-              <Chip tone={res.outcome === 'unavailable' ? 'warn' : 'neutral'}>
+              <Chip tone={res.outcome === 'unavailable' ? 'notice' : 'neutral'}>
                 {res.outcome === 'unavailable' ? 'Ask unavailable' : "Couldn't answer"}
               </Chip>
-              <p className="flex-1 text-[13.5px] leading-relaxed text-ink-muted">
+              <p className="flex-1 text-[13.5px] leading-relaxed text-ink-2">
                 {res.message ?? res.reason}
               </p>
             </div>

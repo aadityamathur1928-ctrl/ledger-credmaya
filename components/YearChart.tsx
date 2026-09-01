@@ -38,7 +38,7 @@ export function YearChart({ data }: { data: YearPoint[] }) {
             tickFormatter={monthShort}
             tickLine={false}
             axisLine={{ stroke: 'var(--line)' }}
-            tick={{ fill: 'var(--ink-faint)', fontSize: 11.5 }}
+            tick={{ fill: 'var(--ink-3)', fontSize: 11.5 }}
             dy={4}
           />
           <YAxis
@@ -46,35 +46,36 @@ export function YearChart({ data }: { data: YearPoint[] }) {
             tickLine={false}
             axisLine={false}
             width={52}
-            tick={{ fill: 'var(--ink-faint)', fontSize: 11.5 }}
+            tick={{ fill: 'var(--ink-3)', fontSize: 11.5 }}
           />
-          <ReferenceLine y={0} stroke="var(--line-strong)" />
+          <ReferenceLine y={0} stroke="var(--line-2)" />
           <Tooltip
-            cursor={{ fill: 'var(--ground)' }}
+            cursor={{ fill: 'var(--surface-sunk)' }}
             contentStyle={{
               borderRadius: 10,
               border: '1px solid var(--line)',
               background: 'var(--surface)',
+              fontFamily: 'var(--font-sans)',
               fontSize: 12.5,
               boxShadow: '0 4px 16px rgb(0 0 0 / 0.06)',
             }}
             labelFormatter={(m) => (typeof m === 'string' ? monthLabel(m) : m)}
             formatter={(v, name) => [inr(Number(v)), String(name)]}
           />
-          <Bar dataKey="income" name="Income" fill="#d9e3df" radius={[3, 3, 0, 0]} />
+          <Bar dataKey="income" name="Income" fill="var(--line-2)" radius={[3, 3, 0, 0]} />
           <Bar dataKey="expenditure" name="Spent" radius={[3, 3, 0, 0]}>
             {data.map((d) => (
               // The outlier month gets its own colour rather than being hidden.
-              <Cell key={d.month} fill={d.isOutlierMonth ? 'var(--up)' : 'var(--accent)'} />
+              <Cell key={d.month} fill={d.isOutlierMonth ? 'var(--critical)' : 'var(--accent)'} />
             ))}
           </Bar>
           <Line
             type="monotone"
             dataKey="surplus"
             name="Surplus"
-            stroke="var(--warn)"
+            stroke="var(--ink-2)"
             strokeWidth={2}
-            dot={{ r: 2.5, fill: 'var(--warn)', strokeWidth: 0 }}
+            dot={{ r: 2.5, fill: 'var(--ink-2)', strokeWidth: 0 }}
             activeDot={{ r: 4 }}
           />
         </ComposedChart>
@@ -95,6 +96,7 @@ export function Sparkline({ data, tone }: { data: { month: string; value: number
               borderRadius: 8,
               border: '1px solid var(--line)',
               background: 'var(--surface)',
+              fontFamily: 'var(--font-sans)',
               fontSize: 12,
               padding: '4px 8px',
             }}
@@ -103,7 +105,7 @@ export function Sparkline({ data, tone }: { data: { month: string; value: number
           />
           <Bar
             dataKey="value"
-            fill={tone === 'up' ? 'var(--up)' : 'var(--line-strong)'}
+            fill={tone === 'up' ? 'var(--critical)' : 'var(--line-2)'}
             radius={[1.5, 1.5, 0, 0]}
           />
         </BarChart>
