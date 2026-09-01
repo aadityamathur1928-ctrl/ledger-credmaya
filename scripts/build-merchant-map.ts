@@ -19,7 +19,7 @@ import { z } from 'zod';
 import { loadTransactionsFromDisk } from '../lib/pipeline/parse';
 import { ruleBasedCanonical } from '../lib/pipeline/normalize';
 
-const MODEL = 'claude-haiku-4-5-20251001';
+const MODEL = 'claude-haiku-4-5';
 
 const ResponseSchema = z.object({
   groups: z.array(
