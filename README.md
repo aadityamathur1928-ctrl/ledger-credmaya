@@ -241,6 +241,44 @@ hygiene became a product feature.
 
 ## 5. How the AI feature works
 
+The brief asks four questions about this feature. Answering them in order.
+
+### Why AI was appropriate here
+
+Most "AI in fintech" features fail a simple test: could a rule have done it? Categorising a
+transaction, detecting a recurring charge, spotting an outlier — all of those are rules, and
+using a model for them buys nothing but nondeterminism.
+
+Two things in this dataset genuinely resist rules:
+
+**1. Merchant identity requires world knowledge.** The ledger contains `Bundl Technologies`
+and `GROFERS INDIA`. These are Swiggy's registered legal entity and Blinkit's former company
+name. No regex, no edit-distance threshold, no fuzzy match will ever connect
+`Bundl Technologies` to `SWIGGY` — the strings share nothing. A model knows it instantly.
+Without that resolution, Swiggy's 28 transactions appear as two unrelated merchants and the
+user's dining total is wrong.
+
+**2. Turning a question into a query is a language problem.** "How much did I spend on food
+last month?" has to become a date range, a category filter and a metric. Enumerating the
+phrasings a person might use is exactly the problem language models solve and rule engines
+do not.
+
+Everything else in this application is a rule, and stayed a rule. That is the test I applied:
+**AI earns its place only where a deterministic approach cannot reach the answer at all.**
+
+### What the LLM handles, and what stays deterministic
+
+| Step | Who does it |
+|---|---|
+| Understand the question | **LLM** — produces a QueryPlan, no numbers |
+| Validate the plan | Zod — rejects anything off-schema |
+| Filter, sum, compare, group | **TypeScript** — 100% of the arithmetic |
+| Phrase the result | **LLM** — given only computed figures, forbidden to derive |
+| Render figures and rows | TypeScript |
+
+The LLM never sees a transaction row and never emits a number. Every rupee displayed comes
+from `lib/finance/`. An AI outage degrades one input box; nothing else on any screen changes.
+
 ### Where the boundary sits
 
 The LLM does linguistic work. The TypeScript engine does all arithmetic. That split is the
