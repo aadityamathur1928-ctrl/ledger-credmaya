@@ -102,11 +102,20 @@ export async function POST(request: Request) {
 
     // Narration is best-effort. If it fails the figures still render.
     let answer: string | null = null;
+    let narrateError: string | null = null;
     try {
       answer = await narrate(NARRATE_SYSTEM, narrateUserPrompt(question, plan, result));
-    } catch {
-      // Narration is best-effort: the computed figures still render without it.
-      console.warn(JSON.stringify({ event: 'ask.narrate_failed', qid }));
+      // An empty string is a failure too: the figures render, but silently losing the
+      // sentence should not look like success.
+      if (!answer.trim()) {
+        answer = null;
+        narrateError = 'empty response';
+      }
+    } catch (e) {
+      // Narration is best-effort — the computed figures still render without it — but
+      // the reason must be recorded, or a production-only failure is invisible.
+      narrateError = e instanceof Error ? e.message.slice(0, 300) : String(e).slice(0, 300);
+      console.warn(JSON.stringify({ event: 'ask.narrate_failed', qid, error: narrateError }));
     }
 
     console.info(
@@ -116,6 +125,8 @@ export async function POST(request: Request) {
     return NextResponse.json({
       outcome: 'ok',
       answer,
+      // Surfaced so a narration failure is diagnosable rather than a silent null.
+      narrateError,
       // Shown in the UI so the user can see which model wrote the sentence.
       model: activeModelLabel(),
       plan,
