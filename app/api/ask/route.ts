@@ -5,6 +5,7 @@ import { isUnsupported, QueryPlanSchema } from '@/lib/ai/schema';
 import { planSystemPrompt, planUserPrompt, narrateUserPrompt, NARRATE_SYSTEM } from '@/lib/ai/prompt';
 import { requestPlan, narrate, isLlmConfigured, LlmUnavailableError } from '@/lib/ai/client';
 import { createHash } from 'node:crypto';
+import { rateLimit, clientKey } from '@/lib/rate-limit';
 
 /**
  * The ONLY place an LLM is called at runtime.
@@ -18,20 +19,11 @@ import { createHash } from 'node:crypto';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-/**
- * Per-IP rate limit. In-memory is correct for a single deployable with no database;
- * at scale this moves to Redis or the edge. Documented in the README as a known limit.
- */
-const RATE_LIMIT = { windowMs: 60_000, max: 10 };
-const hits = new Map<string, number[]>();
+/** This endpoint spends money on every call, so it is the more tightly limited of the two. */
+const MAX_PER_MINUTE = 10;
 
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_LIMIT.windowMs);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > RATE_LIMIT.max;
-}
+/** Reject an oversized body before parsing it. */
+const MAX_BODY_BYTES = 4_000;
 
 /** Log a hash, never content. A financial question is itself sensitive. */
 function fingerprint(s: string): string {
@@ -39,18 +31,27 @@ function fingerprint(s: string): string {
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
-
-  if (rateLimited(ip)) {
+  const limit = rateLimit(clientKey(request), MAX_PER_MINUTE);
+  if (limit.limited) {
     return NextResponse.json(
       { outcome: 'error', message: 'Too many questions in a row. Try again in a minute.' },
-      { status: 429 },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfter) } },
     );
+  }
+
+  // Check the declared length before reading, so an oversized body is never buffered.
+  const declared = Number(request.headers.get('content-length') ?? 0);
+  if (declared > MAX_BODY_BYTES) {
+    return NextResponse.json({ outcome: 'error', message: 'That request is too large.' }, { status: 413 });
   }
 
   let question: string;
   try {
-    const body = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ outcome: 'error', message: 'That request is too large.' }, { status: 413 });
+    }
+    const body = JSON.parse(raw);
     question = typeof body?.question === 'string' ? body.question.trim() : '';
   } catch {
     return NextResponse.json({ outcome: 'error', message: 'Invalid request body.' }, { status: 400 });

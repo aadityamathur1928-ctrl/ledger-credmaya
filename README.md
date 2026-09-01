@@ -8,7 +8,7 @@ covering Sep 2025 – Sep 2026.
 
 ```bash
 npm install
-npm test          # 123 tests, including the golden numbers below
+npm test          # 131 tests, including the golden numbers below
 npm run dev       # http://localhost:3000
 ```
 
@@ -382,7 +382,29 @@ This is the shape the feature should have:
   a valid QueryPlan against a whitelisted field set. That's the point of the contract: it
   bounds the blast radius rather than trying to prevent the attack.
 - The user's question is delimited and labelled untrusted the same way.
-- API key server-side only. Per-IP rate limiting on the ask endpoint (10/min).
+- API key server-side only, never sent to the browser.
+- **Rate limiting on both endpoints** — 10/min on `/api/ask` (it spends money), 6/min on
+  `/api/analyze` (it is CPU-bound). Both return `Retry-After`. The limiter sweeps its
+  bucket map, because an unbounded `Map` keyed on attacker-controlled input is itself a
+  memory-exhaustion vector.
+- **Client identity is not taken from a spoofable header.** `x-forwarded-for` is
+  client-controlled, so it is only trusted when a platform header (`x-vercel-forwarded-for`)
+  confirms the request came through the platform proxy; an untrusted value is namespaced so
+  it cannot impersonate a trusted one.
+- **Request bodies are rejected on `Content-Length` before being read** — checking size
+  after `await request.text()` means the oversized body was already buffered into memory.
+  4 KB on the ask endpoint, 2 MB on upload.
+- **Security headers** (`next.config.ts`): CSP with `frame-ancestors 'none'`,
+  `X-Frame-Options: DENY` (a ledger must not be embeddable — clickjacking), `nosniff`,
+  `Referrer-Policy`, `Permissions-Policy`, HSTS, and `poweredByHeader: false`. API responses
+  carry `Cache-Control: no-store` so a financial response is never cached by a proxy.
+
+**Known limits, stated rather than papered over:**
+- The rate limiter is per-instance and in-memory. Behind several instances the effective
+  limit is (limit × instances) — a courtesy throttle, not a security control. The real one
+  belongs at the edge or in Redis.
+- The CSP allows `'unsafe-inline'` and `'unsafe-eval'` for scripts because Next's bootstrap
+  requires it. Production would move to a nonce-based CSP via middleware.
 
 **Regulatory / consumer harm**
 - The app **describes**; it does not **advise**. It says "₹56,268/month is not being
@@ -527,5 +549,5 @@ lib/ai/               prompt, schema, client                        ← the only
 lib/format.ts         INR formatting (en-IN grouping)
 data/                 transactions.csv, merchant-map.json (committed)
 scripts/              build-merchant-map.ts (offline, P1)
-tests/                metrics, recurring, insights, query, pipeline — 123 assertions
+tests/                metrics, recurring, insights, query, pipeline, rate-limit — 131 assertions
 ```

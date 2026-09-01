@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { buildModel } from '@/lib/finance/model';
+import { rateLimit, clientKey } from '@/lib/rate-limit';
 
 /**
  * Run the pipeline on a user-supplied CSV.
@@ -13,7 +14,31 @@ export const dynamic = 'force-dynamic';
 
 const MAX_BYTES = 2_000_000;
 
+/**
+ * This endpoint runs the whole pipeline on arbitrary input, so it is CPU-bound and must
+ * be throttled even though it costs no money.
+ */
+const MAX_PER_MINUTE = 6;
+
 export async function POST(request: Request) {
+  const limit = rateLimit(clientKey(request), MAX_PER_MINUTE);
+  if (limit.limited) {
+    return NextResponse.json(
+      { ok: false, message: 'Too many uploads in a row. Try again in a minute.' },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfter) } },
+    );
+  }
+
+  // Reject on the declared length FIRST — reading the body before checking its size
+  // means a large POST is buffered into memory and only then rejected.
+  const declared = Number(request.headers.get('content-length') ?? 0);
+  if (declared > MAX_BYTES) {
+    return NextResponse.json(
+      { ok: false, message: 'That file is larger than 2 MB.' },
+      { status: 413 },
+    );
+  }
+
   const csv = await request.text();
 
   if (!csv.trim()) {
