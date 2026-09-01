@@ -12,8 +12,14 @@ npm test          # 131 tests, including the golden numbers below
 npm run dev       # http://localhost:3000
 ```
 
-The app renders completely without an API key. `ANTHROPIC_API_KEY` enables one feature
-(the ask bar); nothing else depends on it. See `.env.example`.
+The app renders completely without an API key. One key enables one feature (the ask bar);
+nothing else depends on it.
+
+**Provider is pluggable** — set any one of `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` or
+`OPENAI_API_KEY` and the first one found is used. Gemini is listed first because it has a
+free tier, so the deployed app can demonstrate the AI feature without a billing account.
+`OPENAI_BASE_URL` points the OpenAI adapter at any OpenAI-compatible endpoint (Groq,
+OpenRouter, Together). See `.env.example`.
 
 ---
 
@@ -104,6 +110,13 @@ of this choice is that the duplicate review card's dismiss/confirm is session-on
 
 **Zod** for both the CSV row schema and the LLM output contract — the same tool guarding
 both untrusted boundaries.
+
+**The model provider is swappable**, and the fact that it *can* be is the point. A provider
+implements one method — given a system and user prompt, return text — because that is the
+only capability the application needs from a model. All the logic that matters (schema
+validation, retry, graceful failure) sits above that interface and is identical for every
+provider. Swapping Gemini for Claude cannot change a number on screen, because the model
+never produces one. `lib/finance/` does not know a model exists.
 
 **CSV upload** (Spending screen) runs the identical pipeline on your own file. It is parsed,
 computed and discarded inside the request — never written to disk, never logged, never
@@ -550,4 +563,5 @@ lib/format.ts         INR formatting (en-IN grouping)
 data/                 transactions.csv, merchant-map.json (committed)
 scripts/              build-merchant-map.ts (offline, P1)
 tests/                metrics, recurring, insights, query, pipeline, rate-limit — 131 assertions
+lib/ai/providers/     gemini, anthropic, openai — one method each
 ```

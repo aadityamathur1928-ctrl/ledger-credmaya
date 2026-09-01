@@ -14,6 +14,8 @@ import { Card, Chip } from './ui';
 interface AskResponse {
   outcome: 'ok' | 'unsupported' | 'unavailable' | 'error';
   answer?: string | null;
+  /** Which provider and model produced the sentence. */
+  model?: string | null;
   message?: string;
   reason?: string;
   plan?: { metric: string; intent: string; groupBy: string };
@@ -180,7 +182,8 @@ export function AskBar() {
               )}
 
               <p className="mt-3 text-[11.5px] leading-relaxed text-ink-3">
-                Every figure here was computed from your transactions in TypeScript. The model
+                Every figure here was computed from your transactions in TypeScript.
+                {res.model ? ` ${res.model} ` : ' The model '}
                 only turned your question into a query and the result into a sentence.
               </p>
             </div>

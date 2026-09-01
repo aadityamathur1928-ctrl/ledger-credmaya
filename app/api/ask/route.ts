@@ -3,7 +3,7 @@ import { getFinancialModel } from '@/lib/finance/model';
 import { executeQuery, planVocabulary } from '@/lib/finance/query';
 import { isUnsupported, QueryPlanSchema } from '@/lib/ai/schema';
 import { planSystemPrompt, planUserPrompt, narrateUserPrompt, NARRATE_SYSTEM } from '@/lib/ai/prompt';
-import { requestPlan, narrate, isLlmConfigured, LlmUnavailableError } from '@/lib/ai/client';
+import { requestPlan, narrate, isLlmConfigured, LlmUnavailableError, activeModelLabel } from '@/lib/ai/client';
 import { createHash } from 'node:crypto';
 import { rateLimit, clientKey } from '@/lib/rate-limit';
 
@@ -73,7 +73,7 @@ export async function POST(request: Request) {
       {
         outcome: 'unavailable',
         message:
-          'Ask is not configured on this deployment (no API key). Every figure elsewhere in the app is computed locally and unaffected.',
+          'Ask is not configured on this deployment (no model API key set). Every figure elsewhere in the app is computed locally and is unaffected.',
       },
       { status: 503 },
     );
@@ -116,6 +116,8 @@ export async function POST(request: Request) {
     return NextResponse.json({
       outcome: 'ok',
       answer,
+      // Shown in the UI so the user can see which model wrote the sentence.
+      model: activeModelLabel(),
       plan,
       result: {
         value: result.value,

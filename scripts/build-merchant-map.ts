@@ -1,7 +1,7 @@
 /**
  * Offline merchant canonicalization. Run manually, commit the output.
  *
- *   ANTHROPIC_API_KEY=... npx tsx scripts/build-merchant-map.ts
+ *   GEMINI_API_KEY=... npx tsx scripts/build-merchant-map.ts
  *
  * Why a build script and not a runtime call:
  *   - It costs nothing at request time and cannot fail in production.
@@ -14,12 +14,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { loadTransactionsFromDisk } from '../lib/pipeline/parse';
 import { ruleBasedCanonical } from '../lib/pipeline/normalize';
-
-const MODEL = 'claude-haiku-4-5';
+import { requestRaw } from '../lib/ai/script-client';
 
 const ResponseSchema = z.object({
   groups: z.array(
@@ -62,17 +60,7 @@ async function main() {
   }
   console.log(`${rawMerchants.length} raw strings -> ${byRule.size} groups by rule alone.`);
 
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-  const res = await client.messages.create({
-    model: MODEL,
-    max_tokens: 2000,
-    temperature: 0,
-    messages: [
-      { role: 'user', content: PROMPT.replace('{{MERCHANTS}}', rawMerchants.join('\n')) },
-    ],
-  });
-
-  const text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+  const text = await requestRaw(PROMPT.replace('{{MERCHANTS}}', rawMerchants.join('\n')));
   const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
   const parsed = ResponseSchema.parse(JSON.parse(json));
 
@@ -86,7 +74,7 @@ async function main() {
 
   const out = {
     _provenance: {
-      generatedBy: `scripts/build-merchant-map.ts using ${MODEL}, temperature 0`,
+      generatedBy: `scripts/build-merchant-map.ts, temperature 0`,
       note: 'Deterministic rules resolve the rest. This file holds only the residue that needs world knowledge. Review the diff before merging.',
       rawStringCount: rawMerchants.length,
     },
