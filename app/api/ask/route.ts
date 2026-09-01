@@ -103,7 +103,8 @@ export async function POST(request: Request) {
     let answer: string | null = null;
     try {
       answer = await narrate(NARRATE_SYSTEM, narrateUserPrompt(question, plan, result));
-    } catch (e) {
+    } catch {
+      // Narration is best-effort: the computed figures still render without it.
       console.warn(JSON.stringify({ event: 'ask.narrate_failed', qid }));
     }
 

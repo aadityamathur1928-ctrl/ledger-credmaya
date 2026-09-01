@@ -1,6 +1,7 @@
 import { getFinancialModel } from '@/lib/finance/model';
 import { MonthPicker } from '@/components/MonthPicker';
 import { DuplicateCard } from '@/components/DuplicateCard';
+import { CsvUpload } from '@/components/CsvUpload';
 import { Sparkline } from '@/components/YearChart';
 import { Bar, Card, Chip, Delta, SectionHeading } from '@/components/ui';
 import { inr, monthLabel, percent } from '@/lib/format';
@@ -154,6 +155,8 @@ export default async function SpendingPage({
         }))}
         total={model.duplicates.total}
       />
+
+      <CsvUpload />
     </div>
   );
 }

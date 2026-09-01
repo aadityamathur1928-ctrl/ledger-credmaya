@@ -8,7 +8,7 @@ covering Sep 2025 – Sep 2026.
 
 ```bash
 npm install
-npm test          # 111 tests, including the golden numbers below
+npm test          # 123 tests, including the golden numbers below
 npm run dev       # http://localhost:3000
 ```
 
@@ -104,6 +104,13 @@ of this choice is that the duplicate review card's dismiss/confirm is session-on
 
 **Zod** for both the CSV row schema and the LLM output contract — the same tool guarding
 both untrusted boundaries.
+
+**CSV upload** (Spending screen) runs the identical pipeline on your own file. It is parsed,
+computed and discarded inside the request — never written to disk, never logged, never
+persisted. With no database, "session-only" is enforced by the architecture rather than by
+a retention policy. Uploading a copy of the sample dataset reproduces the golden aggregates
+exactly, which is the test that proves the pipeline is genuinely file-agnostic rather than
+tuned to one file.
 
 **Vitest** because the core is plain TypeScript with no framework to configure around.
 
@@ -365,8 +372,10 @@ degrades, and it says so plainly. The AI is additive, never load-bearing.
 - **A live eval suite.** The golden questions currently assert that *expected plans* execute
   correctly. The other half — that the model *produces* those plans — needs an API key and
   a CI job. That's the first thing I'd add, because it's the only way to catch a prompt
-  regression. I had no credentials in the build environment, so the live round-trip is
-  untested; the plan schema, executor and degradation path are all covered.
+  regression. I had no API credentials in the build environment, so **the live model
+  round-trip is untested**; the plan schema, the deterministic executor, the golden
+  questions and the no-key degradation path are all covered by tests and verified against
+  a running server.
 - **Merchant-level category overrides with user feedback.** Right now the taxonomy is mine.
   A user who says "Blinkit is not groceries for me" should be able to say it once. Needs
   persistence.
@@ -480,5 +489,5 @@ lib/ai/               prompt, schema, client                        ← the only
 lib/format.ts         INR formatting (en-IN grouping)
 data/                 transactions.csv, merchant-map.json (committed)
 scripts/              build-merchant-map.ts (offline, P1)
-tests/                metrics, recurring, insights, query — 111 assertions
+tests/                metrics, recurring, insights, query, pipeline — 123 assertions
 ```

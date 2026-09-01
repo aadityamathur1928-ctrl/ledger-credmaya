@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Card, Chip, SectionHeading } from './ui';
+import { Card, SectionHeading } from './ui';
 import { inr, dateLabel } from '@/lib/format';
 
 export interface DuplicateRow {
