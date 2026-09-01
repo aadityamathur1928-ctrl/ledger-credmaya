@@ -148,8 +148,8 @@ export default function CommitmentsPage() {
               {s.occurrences} payments from your savings account to your credit card. This is money
               moving between two accounts you own, so it is classified as an internal transfer and
               excluded from spending entirely. Counting it as expenditure would double-count every
-              purchase already recorded on the card — inflating the year by roughly{' '}
-              {inr(s.medianAmount * s.occurrences)}. The same rule applies to the four
+              purchase already recorded on the card — inflating the year by {inr(s.observedTotal)}.
+              The same rule applies to the four
               self-transfer legs, which net to zero.
             </p>
           </Card>

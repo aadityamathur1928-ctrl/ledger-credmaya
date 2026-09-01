@@ -31,6 +31,8 @@ export interface RecurringStream {
   nextExpected: string;
   /** Card bill payments are recurring but are an INTERNAL transfer, not a cost. */
   isInternalTransfer: boolean;
+  /** Actual sum of every occurrence observed, as distinct from the annualised estimate. */
+  observedTotal: number;
 }
 
 function cv(xs: number[]): number {
@@ -118,6 +120,7 @@ export function detectRecurring(txns: NormalizedTransaction[]): RecurringStream[
       lastSeen: last.date,
       nextExpected: addDays(last.date, Math.round(medGap)),
       isInternalTransfer: last.flowType === 'INTERNAL',
+      observedTotal: amounts.reduce((s, a) => s + a, 0),
     });
   }
 

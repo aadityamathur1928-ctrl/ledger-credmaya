@@ -99,3 +99,19 @@ describe('recurring detection is robust, not curve-fitted', () => {
     expect(streams.find((s) => s.merchant === 'Decathlon')).toBeUndefined();
   });
 });
+
+describe('the observed total behind the double-counting claim', () => {
+  it('sums the 12 card bill payments to ₹2,72,312', () => {
+    const card = streams.find((s) => s.merchant === 'ICICI Credit Card')!;
+    expect(card.observedTotal).toBe(272_312);
+    // This is the figure the Commitments screen and the README both quote — the actual
+    // sum of the payments, not medianAmount × occurrences, which would be ₹2,69,760.
+    expect(card.observedTotal).not.toBe(card.medianAmount * card.occurrences);
+  });
+
+  it('reports observedTotal for every stream', () => {
+    for (const s of streams) {
+      expect(s.observedTotal, s.merchant).toBeGreaterThan(0);
+    }
+  });
+});
