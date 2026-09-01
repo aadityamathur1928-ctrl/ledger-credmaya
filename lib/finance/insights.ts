@@ -166,7 +166,9 @@ function idleSurplus({ monthly, transactions, recurring }: InsightInput): Insigh
   const ms = completeMonths(monthly);
   if (ms.length < 3) return [];
 
-  const avgUnallocated = mean(ms.map((m) => m.unallocated));
+  // MEDIAN, not mean (§5.3): April's ₹84,900 Apple purchase drags the mean unallocated
+  // surplus down by ~₹8,000/mo and would understate what a typical month actually leaves idle.
+  const avgUnallocated = median(ms.map((m) => m.unallocated));
   if (avgUnallocated < 5000) return [];
 
   // Money actually swept out to a separate savings account across the whole period.
@@ -287,7 +289,7 @@ function debtVsIdleCash({ monthly, recurring }: InsightInput): Insight[] {
   const emi = recurring.find((r) => r.category === 'Debt' && !r.isInternalTransfer);
   if (!emi || ms.length < 3) return [];
 
-  const avgUnallocated = mean(ms.map((m) => m.unallocated));
+  const avgUnallocated = median(ms.map((m) => m.unallocated));
   if (avgUnallocated < emi.medianAmount) return [];
 
   return [
